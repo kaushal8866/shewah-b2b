@@ -1,0 +1,93 @@
+/* The Cut Library — section for /business.
+   Ported from 03-light-section/a.html, the approved light build.
+   Every selector is scoped under #cut-library, so none of these rules can reach
+   anything else on the page. Colours, sizes and copy are unchanged.
+   Fonts: Sorts Mill Goudy + Montserrat are already loaded by the page.
+   The section headline is an <h2 class="cl-h1"> (the page already has one h1). */
+
+#cut-library{
+  --ivory:#F7F3EA;--ivory2:#FCF9F3;--sand:#EFE7D9;--ink:#0B1C2B;--ink2:#0E2233;--gold:#C6A15B;--gold-d:#96722F;
+  position:relative;overflow:hidden;
+  color:#0B1C2B;
+  font-family:'Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-weight:400;-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(110% 70% at 50% -6%,#FEFCF7 0%,rgba(254,252,247,0) 58%),
+    radial-gradient(80% 50% at 92% 22%,rgba(198,161,91,.13),rgba(198,161,91,0) 70%),
+    radial-gradient(70% 45% at 4% 62%,rgba(198,161,91,.10),rgba(198,161,91,0) 72%),
+    linear-gradient(180deg,#FCF9F3 0%,#F7F1E6 46%,#EFE7D9 100%);
+}
+#cut-library *,#cut-library *::before,#cut-library *::after{box-sizing:border-box}
+#cut-library .serif{font-family:'Sorts Mill Goudy',Georgia,'Times New Roman',serif;font-weight:400}
+#cut-library::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,rgba(255,255,255,0) 55%,rgba(120,96,64,.07) 100%)}
+#cut-library .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;padding:clamp(54px,8vh,92px) 0 0;overflow:hidden}
+#cut-library .hero-copy{position:relative;z-index:20;text-align:center;max-width:880px;margin:0 auto;padding:0 26px}
+#cut-library .eyebrow{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 20px;font-size:9.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold-d)}
+#cut-library .eyebrow i{display:block;width:32px;height:1px;background:rgba(150,114,47,.45)}
+#cut-library .hero .cl-h1{margin:0 0 16px;font-size:clamp(30px,4.5vw,56px);line-height:1.07;letter-spacing:-.012em;color:var(--ink)}
+#cut-library .hero .sub{max-width:520px;margin:0 auto;font-size:clamp(12.5px,1.05vw,14.5px);line-height:1.8;color:rgba(11,28,43,.6)}
+#cut-library .stage{position:relative;flex:1;min-height:min(56vh,540px);margin-top:clamp(6px,2vh,26px)}
+#cut-library .layer{position:absolute;will-change:transform;filter:drop-shadow(0 20px 26px rgba(88,66,40,.20))}
+#cut-library .layer img{width:100%;height:auto;display:block}
+#cut-library .layer:after{content:"";position:absolute;left:10%;right:10%;bottom:-7%;height:16%;background:radial-gradient(closest-side,rgba(88,66,40,.22),rgba(88,66,40,0) 74%);filter:blur(7px);z-index:-1}
+#cut-library .l1{width:clamp(104px,12.5vw,180px);left:5%;top:20%}
+#cut-library .l2{width:clamp(132px,15vw,225px);left:19%;top:38%}
+#cut-library .l3{width:clamp(200px,24vw,340px);left:41%;top:2%}
+#cut-library .l4{width:clamp(124px,14vw,205px);right:17%;top:38%}
+#cut-library .l5{width:clamp(90px,10vw,138px);right:4%;top:18%}
+#cut-library .hint{margin:0 0 clamp(18px,3vh,34px);text-align:center;font-size:8.5px;letter-spacing:.44em;text-transform:uppercase;color:rgba(150,114,47,.7)}
+#cut-library .moments{position:relative}
+#cut-library .moment{position:relative;min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,3vw,40px);padding:clamp(44px,7vw,92px) 22px}
+#cut-library .moment:before{content:"";position:absolute;inset:12% 14%;border-radius:50%;background:radial-gradient(closest-side,rgba(198,161,91,.14),rgba(198,161,91,0) 72%);opacity:0;transition:opacity 1.6s ease;pointer-events:none}
+#cut-library .moment.in:before{opacity:1}
+#cut-library .stone{position:relative;width:clamp(250px,40vw,455px);opacity:0;transform:translateY(44px) scale(.955);transition:opacity 1.15s cubic-bezier(.2,.7,.3,1),transform 1.35s cubic-bezier(.2,.7,.3,1)}
+#cut-library .moment.in .stone{opacity:1;transform:translateY(0) scale(1)}
+#cut-library .stone img{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 30px rgba(88,66,40,.24))}
+#cut-library .stone:after{content:"";position:absolute;left:14%;right:14%;bottom:-5%;height:13%;background:radial-gradient(closest-side,rgba(88,66,40,.26),rgba(88,66,40,0) 74%);filter:blur(8px);z-index:-1}
+#cut-library .caption{text-align:center;opacity:0;transform:translateY(18px);transition:opacity 1s ease .2s,transform 1s cubic-bezier(.2,.7,.3,1) .2s}
+#cut-library .moment.in .caption{opacity:1;transform:none}
+#cut-library .caption h3{margin:0;font-size:clamp(27px,3.5vw,44px);letter-spacing:.02em;color:var(--ink)}
+#cut-library .rule{display:block;width:54px;height:1px;background:rgba(150,114,47,.5);margin:15px auto 13px}
+#cut-library .num{margin:0;font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:rgba(150,114,47,.85)}
+#cut-library .num em{font-style:normal;opacity:.45;margin:0 4px}
+#cut-library .lib{position:relative;padding:clamp(58px,8vw,110px) 22px clamp(56px,7vw,96px);border-top:1px solid rgba(11,28,43,.10);background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 70%)}
+#cut-library .lib-head{max-width:1080px;margin:0 auto 26px;display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap}
+#cut-library .lib h3{margin:0;font-size:clamp(23px,2.9vw,33px);color:var(--ink)}
+#cut-library .lib .sub2{margin:7px 0 0;font-size:12px;letter-spacing:.03em;color:rgba(11,28,43,.5)}
+#cut-library .search{display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(150,114,47,.45);padding:7px 2px;min-width:230px}
+#cut-library .search svg{width:13px;height:13px;color:rgba(150,114,47,.8);flex:none}
+#cut-library .search input{border:0;background:none;color:var(--ink);font-family:inherit;font-size:12.5px;letter-spacing:.02em;outline:none;width:100%}
+#cut-library .search input::placeholder{color:rgba(11,28,43,.38)}
+#cut-library .list{list-style:none;margin:0 auto;padding:0;max-width:1080px;columns:4;column-gap:32px}
+#cut-library .list li{break-inside:avoid;border-bottom:1px solid rgba(11,28,43,.10)}
+#cut-library .list button{all:unset;display:block;width:100%;padding:10px 0;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:rgba(11,28,43,.74);cursor:pointer;transition:color .3s ease,letter-spacing .3s ease}
+#cut-library .list button:hover, #cut-library .list button:focus-visible{color:#8A6620;letter-spacing:.17em}
+#cut-library .list li.hide{display:none}
+#cut-library .empty{max-width:1080px;margin:22px auto 0;font-size:12.5px;color:rgba(11,28,43,.55);display:none}
+#cut-library .empty.on{display:block}
+#cut-library .empty a{color:#8A6620;text-decoration:none;border-bottom:1px solid rgba(150,114,47,.45);padding-bottom:1px}
+#cut-library .panel{position:fixed;right:clamp(16px,3vw,36px);bottom:clamp(16px,3vw,32px);width:min(320px,calc(100vw - 32px));padding:16px;background:rgba(253,250,244,.97);border:1px solid rgba(198,161,91,.5);box-shadow:0 26px 50px rgba(64,48,26,.16);display:flex;gap:14px;align-items:center;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .35s ease,transform .35s ease;z-index:30;backdrop-filter:blur(6px)}
+#cut-library .panel.on{opacity:1;transform:none;pointer-events:auto}
+#cut-library .panel img{width:74px;height:74px;object-fit:contain;flex:none;filter:drop-shadow(0 8px 10px rgba(88,66,40,.22))}
+#cut-library .panel .pname{margin:0;font-size:16px;color:var(--ink)}
+#cut-library .panel a{display:inline-block;margin-top:6px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#8A6620;text-decoration:none;border-bottom:1px solid rgba(150,114,47,.45);padding-bottom:2px}
+@media (max-width:760px){
+  #cut-library .hero{min-height:88vh}
+  #cut-library .hero-copy{padding:0 22px}
+  #cut-library .hero .cl-h1{font-size:clamp(24px,7vw,34px)}
+  #cut-library .stage{min-height:38vh;margin-top:8px}
+  #cut-library .l1{width:82px;left:-5%;top:14%}
+  #cut-library .l2{width:104px;left:5%;top:40%}
+  #cut-library .l3{width:150px;left:33%;top:0}
+  #cut-library .l4{width:96px;right:4%;top:40%}
+  #cut-library .l5{width:64px;right:-3%;top:12%}
+  #cut-library .moment{min-height:84vh}
+  #cut-library .stone{width:min(76vw,300px)}
+  #cut-library .list{columns:2;column-gap:20px}
+  #cut-library .panel{left:50%;right:auto;transform:translate(-50%,12px)}
+  #cut-library .panel.on{transform:translate(-50%,0)}
+}
+@media (prefers-reduced-motion:reduce){
+  #cut-library .layer{transform:none !important}
+  #cut-library .stone, #cut-library .caption{opacity:1;transform:none;transition:none}
+}

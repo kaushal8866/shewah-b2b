@@ -1,0 +1,104 @@
+/* The Cut Table — its own block on /business, directly after the Cut Library.
+   Ported from 05-cut-table/index.html, the approved and measured build.
+   Every selector is scoped under #cut-table. Same colours and type.
+   The wipe position (--x) is set on this section by the component, never on :root. */
+
+#cut-table{
+  --ivory:#F7F3EA;--ivory2:#FCF9F3;--sand:#EFE7D9;--ink:#0B1C2B;--gold:#C6A15B;--gold-d:#96722F;--x:50%;
+  position:relative;
+  color:#0B1C2B;
+  font-family:'Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-weight:400;-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(110% 60% at 50% -8%,#FEFCF7 0%,rgba(254,252,247,0) 60%),
+    radial-gradient(70% 40% at 96% 18%,rgba(198,161,91,.12),rgba(198,161,91,0) 70%),
+    radial-gradient(60% 40% at 2% 58%,rgba(198,161,91,.10),rgba(198,161,91,0) 72%),
+    linear-gradient(180deg,#FCF9F3 0%,#F7F1E6 42%,#EFE7D9 100%);
+}
+#cut-table *,#cut-table *::before,#cut-table *::after{box-sizing:border-box}
+#cut-table .serif{font-family:'Sorts Mill Goudy',Georgia,'Times New Roman',serif;font-weight:400}
+#cut-table .wrap{max-width:1180px;margin:0 auto;padding:0 4vw}
+#cut-table header{text-align:center;padding:clamp(44px,7vh,84px) 4vw 0}
+#cut-table .eyebrow{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 18px;font-size:9.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold-d)}
+#cut-table .eyebrow i{display:block;width:30px;height:1px;background:rgba(150,114,47,.45)}
+#cut-table .ct-title{margin:0 0 14px;font-size:clamp(29px,3.9vw,50px);line-height:1.08;letter-spacing:-.012em}
+#cut-table header .sub{max-width:530px;margin:0 auto;font-size:clamp(12.5px,1vw,14px);line-height:1.8;color:rgba(11,28,43,.6)}
+#cut-table .stage{position:relative;width:100%;height:clamp(320px,50vh,520px);margin:clamp(18px,3vh,34px) 0 0;user-select:none;touch-action:pan-y}
+#cut-table .slot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#cut-table .stage.split .slot.a{inset:0 auto 0 0;width:50%}
+#cut-table .stage.split .slot.b{inset:0 0 0 auto;width:50%;clip-path:none}
+#cut-table .stage.overlay .slot.b{clip-path:inset(0 0 0 var(--x))}
+#cut-table .box{position:relative}
+#cut-table .box img{width:100%;height:100%;display:block;filter:drop-shadow(0 20px 28px rgba(88,66,40,.2))}
+#cut-table .box:after{content:"";position:absolute;left:8%;right:8%;bottom:-4%;height:11%;background:radial-gradient(closest-side,rgba(88,66,40,.2),rgba(88,66,40,0) 74%);filter:blur(7px);z-index:-1}
+#cut-table .box svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#cut-table .ghost path{fill:rgba(198,161,91,.07);stroke:rgba(120,88,34,.9);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-dasharray:4 3}
+#cut-table .wipe{position:absolute;top:6%;bottom:6%;left:var(--x);width:1.5px;background:rgba(150,114,47,.8);cursor:ew-resize;z-index:6;transition:opacity .4s ease;box-shadow:0 0 0 .5px rgba(255,255,255,.5)}
+#cut-table .stage.split .wipe{opacity:0;pointer-events:none}
+#cut-table .olab{position:absolute;top:2px;z-index:7;font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:rgba(150,114,47,.95);opacity:0;transition:opacity .45s ease;pointer-events:none;white-space:nowrap}
+#cut-table .olab.a{left:4%}
+#cut-table .olab.b{right:4%}
+#cut-table .stage.overlay .olab{opacity:1}
+#cut-table .wipe:before{content:"";position:absolute;top:0;bottom:0;left:-16px;right:-16px}
+#cut-table .grip{position:absolute;top:50%;left:50%;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:rgba(253,250,244,.96);border:1px solid rgba(150,114,47,.5);box-shadow:0 8px 18px rgba(64,48,26,.13)}
+#cut-table .grip:before, #cut-table .grip:after{content:"";position:absolute;top:50%;width:0;height:0;border:3.5px solid transparent}
+#cut-table .grip:before{left:5px;margin-top:-3.5px;border-right-color:rgba(150,114,47,.8)}
+#cut-table .grip:after{right:5px;margin-top:-3.5px;border-left-color:rgba(150,114,47,.8)}
+#cut-table .hint{position:absolute;left:50%;bottom:-4px;opacity:0;transform:translateX(-50%);font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(150,114,47,.7);transition:opacity .6s ease;white-space:nowrap}
+#cut-table .hint.on{opacity:1}
+#cut-table .names{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:start;margin-top:clamp(14px,2vh,22px);padding-top:14px;border-top:1px solid rgba(11,28,43,.1)}
+#cut-table .names .n b{display:block;font-family:'Sorts Mill Goudy',serif;font-weight:400;font-size:clamp(16px,1.7vw,23px);letter-spacing:.01em}
+#cut-table .names .n span{display:block;margin-top:5px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(11,28,43,.45)}
+#cut-table .names .n.right{text-align:right}
+#cut-table .names .mid{text-align:center;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8A6620;padding-top:7px}
+#cut-table .controls{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:clamp(16px,2.4vh,26px) 0 0}
+#cut-table .pick, #cut-table .pill{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid rgba(150,114,47,.38);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(11,28,43,.8);background:rgba(255,255,255,.4);transition:border-color .3s,background .3s,color .3s}
+#cut-table .pick em{font-style:normal;font-family:'Sorts Mill Goudy',serif;font-size:13.5px;letter-spacing:.02em;text-transform:none;color:var(--ink)}
+#cut-table .pick:hover, #cut-table .pill:hover{border-color:rgba(150,114,47,.8);background:rgba(255,255,255,.78)}
+#cut-table .pill.on{border-color:rgba(150,114,47,.9);background:rgba(198,161,91,.16);color:#6E5220}
+#cut-table .ask{all:unset;cursor:pointer;padding:10px 17px;background:#0B1C2B;color:#F7F3EA;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;transition:background .3s}
+#cut-table .ask:hover{background:#16324a}
+#cut-table .field{margin-top:clamp(40px,7vh,80px);border-top:1px solid rgba(11,28,43,.1);padding-top:clamp(28px,4.6vh,48px)}
+#cut-table .fhead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+#cut-table .fhead h2{margin:0;font-size:clamp(20px,2.4vw,28px)}
+#cut-table .fhead p{margin:6px 0 0;font-size:12px;color:rgba(11,28,43,.5)}
+#cut-table .search{display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(150,114,47,.45);padding:7px 2px;min-width:250px}
+#cut-table .search svg{width:13px;height:13px;color:rgba(150,114,47,.8);flex:none}
+#cut-table .search input{border:0;background:none;color:var(--ink);font-family:inherit;font-size:12.5px;outline:none;width:100%}
+#cut-table .search input::placeholder{color:rgba(11,28,43,.38)}
+#cut-table .rows{overflow:hidden;padding:4px 0;margin:0 -4vw;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+#cut-table .row{display:flex;gap:34px;width:max-content;padding:10px 0;animation:ct-drift 78s linear infinite}
+#cut-table .row.rev{animation-direction:reverse;animation-duration:96s}
+@keyframes ct-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+#cut-table .item{width:clamp(56px,6.2vw,86px);flex:none;position:relative;cursor:pointer}
+#cut-table .item img{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 12px rgba(88,66,40,.15));transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+#cut-table .item:hover img{transform:translateY(-5px) scale(1.05)}
+#cut-table .item svg{position:absolute;inset:-16%;width:132%;height:132%;pointer-events:none}
+#cut-table .item svg ellipse{fill:none;stroke:rgba(198,161,91,.45);stroke-width:1}
+@media (prefers-reduced-motion: reduce){
+  #cut-table .row{animation:none}
+}
+#cut-table .sheet{position:fixed;inset:0;z-index:60;background:rgba(252,249,243,.975);display:none;padding:clamp(26px,6vh,60px) 5vw;backdrop-filter:blur(4px)}
+#cut-table .sheet.on{display:block}
+#cut-table .sheet .shead{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1080px;margin:0 auto 20px}
+#cut-table .sheet h3{margin:0;font-family:'Sorts Mill Goudy',serif;font-weight:400;font-size:clamp(19px,2.2vw,26px)}
+#cut-table .close{all:unset;cursor:pointer;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:rgba(11,28,43,.5)}
+#cut-table .close:hover{color:var(--ink)}
+#cut-table .list{list-style:none;margin:0 auto;padding:0;max-width:1080px;columns:4;column-gap:32px;max-height:68vh;overflow:auto}
+#cut-table .list li{break-inside:avoid;border-bottom:1px solid rgba(11,28,43,.1)}
+#cut-table .list button{all:unset;display:block;width:100%;padding:10px 0;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:rgba(11,28,43,.74);cursor:pointer;transition:color .3s,letter-spacing .3s}
+#cut-table .list button:hover, #cut-table .list button:focus-visible{color:#8A6620;letter-spacing:.17em}
+#cut-table .list li.hide{display:none}
+@media (max-width:760px){
+  #cut-table header{padding-top:clamp(32px,5vh,50px)}
+  #cut-table .stage{height:clamp(280px,42vh,380px)}
+  #cut-table .stage.split .slot.a{inset:0 auto 0 0;width:50%}
+  #cut-table .names{grid-template-columns:1fr;gap:8px}
+  #cut-table .names .n.right{text-align:left}
+  #cut-table .names .mid{text-align:left;padding:8px 0;border-top:1px solid rgba(11,28,43,.08);border-bottom:1px solid rgba(11,28,43,.08)}
+  #cut-table .pick, #cut-table .pill{padding:8px 11px;font-size:8.5px;letter-spacing:.15em}
+  #cut-table .pick em{font-size:12.5px}
+  #cut-table .ask{padding:9px 13px;font-size:8.5px}
+  #cut-table .list{columns:2;column-gap:20px}
+  #cut-table .fhead{flex-direction:column;align-items:flex-start}
+}

@@ -13,6 +13,8 @@ import {
   WHATSAPP_INTRO_MESSAGE,
 } from '@/lib/landingCopy'
 import LeadForm from './LeadForm'
+import CutLibrary from '@/components/business/CutLibrary'
+import CutTable from '@/components/business/CutTable'
 
 export default function LandingPage({ whatsappE164 }: { whatsappE164?: string }) {
   // Operator-editable override flows in from `app/page.tsx` (Settings →
@@ -330,6 +332,9 @@ export default function LandingPage({ whatsappE164 }: { whatsappE164?: string })
           </div>
         </div>
       </section>
+
+      <CutLibrary />
+      <CutTable />
 
       {/* ── How it works ──────────────────────────────────── */}
       <section id="how-it-works" className="py-20 md:py-24 px-6">
