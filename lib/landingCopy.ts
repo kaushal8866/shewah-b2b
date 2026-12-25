@@ -7,7 +7,7 @@ export const BRAND = {
   tagline: 'Diamond jewellery, the way Indian retailers actually want it.',
   primaryColor: '#1E3A5F',
   whatsappE164: '919662266360',   // operator-editable; used for the floating WA button
-  contactEmail: 'partners@shewah.com',
+  contactEmail: 'care@shewah.co',
 }
 
 export const HERO = {
@@ -23,7 +23,7 @@ export const HERO = {
 export const STATS = [
   { value: '100% Solid', label: '18K & 14K Gold Hallmark' },
   { value: 'Certified',  label: 'Natural & Lab-Grown Diamonds' },
-  { value: 'Surat',      label: 'Manufacturing Atelier Base' },
+  { value: 'Surat',      label: 'Factory partner base' },
   { value: '48h',        label: 'Custom CAD Turnaround' },
 ]
 
@@ -44,7 +44,7 @@ export const VALUE_PROPS = [
     title: 'Custom design without losing a week',
     metric: '48h CAD turnaround',
     body:
-      'Send a brief or a reference photo. Our CAD team turns around renders in 48 hours. Approve on WhatsApp, and we manufacture, QC and ship — with a tracking link your customer can open.',
+      'Send a brief or a reference photo. Our CAD team turns around renders in 48 hours. Approve on WhatsApp, and our factory partner in Surat produces the piece — we QC it and ship it, with a tracking link your customer can open.',
   },
   {
     title: 'Ready-to-Ship for the urgent customer',
@@ -244,7 +244,7 @@ export const FINAL_CTA = {
 
 export const FOOTER = {
   blurb:
-    'B2B diamond jewellery wholesale and manufacturing partner for independent Indian retailers.',
+    'Made-to-order diamond jewellery for independent jewellers and trade buyers, produced with our factory partner in Surat.',
   contactHeading: 'Get in touch',
   partnerHeading: 'Already a partner?',
   partnerLinkLabel: 'Sign in to your portal →',
@@ -261,8 +261,64 @@ export const WHATSAPP_INTRO_MESSAGE =
   'Hi Shewah, I run a jewellery store and would like to learn more about partnering.'
 
 export const SEO = {
-  title: 'Shewah — Diamond jewellery wholesale & manufacturing for Indian retailers',
+  title: 'Shewah — Made-to-order diamond jewellery for jewellers and trade buyers',
   description:
-    'Stock diamond jewellery with transparent pricing, custom CAD in 48 hours, Ready-to-Ship inventory, and WhatsApp-native order tracking. Become a Shewah partner — no joining fee, no exclusivity.',
-  ogImageAlt: 'Shewah — diamond jewellery wholesale & manufacturing partner for Indian retailers',
+    'Shewah makes diamond jewellery to order for independent jewellers and trade buyers, produced with its factory partner in Surat. No joining fee, no minimum order, quotes on WhatsApp.',
+  ogImageAlt: 'Shewah — made-to-order diamond jewellery for jewellers and trade buyers',
+}
+
+// ---------------------------------------------------------------------------
+// Straight answers for trade buyers (AEO)
+// ---------------------------------------------------------------------------
+// Always-visible prose, written as direct answers to the questions a jeweller
+// or trade buyer actually types. These render on the page and feed the
+// FAQPage structured data in app/business/page.tsx, so keep every sentence
+// literally true: an answer engine will quote it verbatim.
+//
+// Facts here come from what the business publishes elsewhere on this page and
+// from what the owner has confirmed. Do not add capacity, certification,
+// customer or shipping claims without his confirmation.
+
+export type TradeAnswer = { q: string; a: string }
+
+export const TRADE_ANSWERS: TradeAnswer[] = [
+  {
+    q: 'Who does Shewah sell to?',
+    a: 'Shewah supplies independent jewellers, retail stores and trade buyers. It sells made-to-order diamond jewellery at trade prices quoted privately for each job; no prices are published on this page.',
+  },
+  {
+    q: 'Does Shewah manufacture its own jewellery?',
+    a: 'No. Shewah is not a manufacturer. It designs each piece, places the order with its factory partner in Surat, Gujarat, and then handles quality checks and dispatch. Working through the factory rather than owning one is what keeps the trade price down.',
+  },
+  {
+    q: 'Is there a minimum order or a joining fee?',
+    a: 'There is no joining fee, no subscription, no exclusivity clause and no volume floor. A jeweller can start with a single piece, and order as few or as many as they like after that.',
+  },
+  {
+    q: 'How long does a made-to-order piece take?',
+    a: 'Shewah publishes 7 to 10 working days for catalogue designs and 14 to 21 working days end to end for custom CAD orders, which covers CAD approval, production and quality check. Ready-to-ship pieces dispatch the next working day after payment.',
+  },
+  {
+    q: 'Can I order a custom design?',
+    a: 'Yes. Send a sketch, a reference photo or a CAD brief. Shewah produces CAD renders for approval, then has the piece made to that approved design. Custom work covers rings, tennis bracelets and necklaces, studs, pendants and sets, in lab-grown or natural diamonds.',
+  },
+  {
+    q: 'What stones and metals does Shewah work in?',
+    a: 'Lab-grown diamonds are the core range, with natural diamonds available on request. Pieces are made in solid 18K or 14K gold.',
+  },
+  {
+    q: 'How do I see prices?',
+    a: 'Trade prices are quoted per job, not published. Send the design, SKU or reference photo on WhatsApp and Shewah replies with a quote that breaks out the gold cost, the labour, the diamond cost and the margin, so a jeweller can compare it against another supplier line by line.',
+  },
+  {
+    q: 'How do I open a trade account?',
+    a: 'Submit the trade access form on this page with your store name, city and a contact number, or message Shewah on WhatsApp at +91 96622 66360. A partner manager replies within one business day.',
+  },
+]
+
+export const TRADE_ANSWERS_SECTION = {
+  eyebrow: 'Trade questions',
+  heading: 'What a jeweller asks before the first order.',
+  body:
+    'Short, direct answers about how Shewah works with the trade. Anything specific to your store or your customer, send on WhatsApp and you will get a written answer.',
 }
