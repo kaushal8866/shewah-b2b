@@ -15,6 +15,7 @@ import {
 import LeadForm from './LeadForm'
 import CutLibrary from '@/components/business/CutLibrary'
 import CutTable from '@/components/business/CutTable'
+import TradeAnswers from '@/components/business/TradeAnswers'
 
 export default function LandingPage({ whatsappE164 }: { whatsappE164?: string }) {
   // Operator-editable override flows in from `app/page.tsx` (Settings →
@@ -463,6 +464,9 @@ export default function LandingPage({ whatsappE164 }: { whatsappE164?: string })
           </div>
         </section>
       )}
+
+      {/* ── Straight answers for trade buyers ─────────────── */}
+      <TradeAnswers />
 
       {/* ── FAQ ───────────────────────────────────────────── */}
       <section id="faq" className="py-20 md:py-24 px-6">
