@@ -26,7 +26,7 @@
 #cut-library .eyebrow i{display:block;width:32px;height:1px;background:rgba(150,114,47,.45)}
 #cut-library .hero .cl-h1{margin:0 0 16px;font-size:clamp(30px,4.5vw,56px);line-height:1.07;letter-spacing:-.012em;color:var(--ink)}
 #cut-library .hero .sub{max-width:520px;margin:0 auto;font-size:clamp(12.5px,1.05vw,14.5px);line-height:1.8;color:rgba(11,28,43,.6)}
-#cut-library .stage{position:relative;flex:1;min-height:min(56vh,540px);margin-top:clamp(6px,2vh,26px)}
+#cut-library .stage{position:relative;flex:1;min-height:min(56vh,540px);margin-top:clamp(18px,4vh,44px)}
 #cut-library .layer{position:absolute;will-change:transform;filter:drop-shadow(0 20px 26px rgba(88,66,40,.20))}
 #cut-library .layer img{width:100%;height:auto;display:block}
 #cut-library .layer:after{content:"";position:absolute;left:10%;right:10%;bottom:-7%;height:16%;background:radial-gradient(closest-side,rgba(88,66,40,.22),rgba(88,66,40,0) 74%);filter:blur(7px);z-index:-1}
@@ -75,7 +75,7 @@
   #cut-library .hero{min-height:88vh}
   #cut-library .hero-copy{padding:0 22px}
   #cut-library .hero .cl-h1{font-size:clamp(24px,7vw,34px)}
-  #cut-library .stage{min-height:38vh;margin-top:8px}
+  #cut-library .stage{min-height:38vh;margin-top:20px}
   #cut-library .l1{width:82px;left:-5%;top:14%}
   #cut-library .l2{width:104px;left:5%;top:40%}
   #cut-library .l3{width:150px;left:33%;top:0}
