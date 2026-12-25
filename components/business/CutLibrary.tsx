@@ -198,6 +198,7 @@ export default function CutLibrary() {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState<Cut | null>(null);
   const [revealed, setRevealed] = useState<number[]>([]);
+  const hero = useRef<HTMLDivElement | null>(null);
   const layers = useRef<(HTMLDivElement | null)[]>([]);
   const moments = useRef<(HTMLElement | null)[]>([]);
 
@@ -214,11 +215,19 @@ export default function CutLibrary() {
     let queued = false;
     const paint = () => {
       queued = false;
-      const y = window.scrollY;
-      if (y > window.innerHeight * 1.4) return;
+      const box = hero.current?.getBoundingClientRect();
+      if (!box || box.bottom < 0) return;
+      /* Drift starts when the hero's top reaches the viewport top, not at the
+         top of the document. Measured from the section's own position, the
+         stones no longer fly up over the headline on a long page. */
+      const past = Math.max(0, -box.top);
       layers.current.forEach((el, i) => {
         if (!el) return;
-        el.style.transform = `translate3d(0,${(-y * HERO[i].speed).toFixed(1)}px,0)`;
+        /* Each stone stops at the top of the stage. That line is the copy's
+           floor, so the stones can never cross behind the headline or sub. */
+        const room = el.offsetTop || 0;
+        const shift = Math.min(room, past * HERO[i].speed);
+        el.style.transform = `translate3d(0,${(-shift).toFixed(1)}px,0)`;
       });
     };
     const onScroll = () => {
@@ -267,7 +276,7 @@ export default function CutLibrary() {
 
   return (
     <section id="cut-library" className="cl" aria-labelledby="cl-headline">
-      <div className="hero">
+      <div className="hero" ref={hero}>
         <div className="hero-copy">
           <p className="eyebrow">
             <i />
