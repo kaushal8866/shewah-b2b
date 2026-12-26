@@ -37,7 +37,6 @@ async function getCut(key: string): Promise<Cut | null> {
     .select("id, code, name, slug, photo_urls, description, attributes")
     .ilike("category", "cuts")
     .eq("is_active", true)
-    .eq("d2c_status", "published")
     .or(`slug.eq.${key},code.eq.${key},id.eq.${key}`)
     .limit(1);
   const row = Array.isArray(data) ? data[0] : data;
