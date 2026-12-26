@@ -89,10 +89,11 @@ export default function LearnPage() {
             The light test
             <i />
           </p>
-          <h1 className="serif">Both triple excellent. The light leaves them differently.</h1>
+          <h1 className="serif">Both triple excellent. Where the light comes back out isn&rsquo;t in the grade.</h1>
           <p className="lede">
             Two round brilliants, same grade, same table, same crown. One pavilion angle you can move.
-            Every line below is a ray traced through the stone with Snell&rsquo;s law, not a drawing of one.
+            Every line is a ray traced through the stone with Snell&rsquo;s law, not a drawing of one. Neither
+            stone is better than the other here. That is the point.
           </p>
         </div>
       </header>
@@ -112,6 +113,13 @@ export default function LearnPage() {
           once. This slice cannot tell you how bright a stone is, and it is not a grading result. Laboratories
           trace thousands of rays across the whole three-dimensional stone to model that, and even they are
           modelling rather than measuring.
+          <br />
+          <br />
+          <b>What it cannot tell you.</b> Which of these two stones is better. A slice, and even a coarse
+          faceted model, does not reproduce the proportions the trade prefers; that needs the full 57-facet
+          stone traced across every viewing and lighting angle, which is what a laboratory does. What this
+          does show is narrower and still worth knowing: two stones inside one grade do not return light the
+          same way, and the certificate has no field for that.
         </div>
       </section>
 
