@@ -95,10 +95,10 @@
   max-height: 340px;
 }
 #learn .lt-cone {
-  fill: rgba(198, 161, 91, 0.09);
+  fill: rgba(198, 161, 91, 0.05);
 }
 #learn .lt-cone-edge {
-  stroke: rgba(150, 114, 47, 0.32);
+  stroke: rgba(150, 114, 47, 0.22);
   stroke-width: 0.008;
   stroke-dasharray: 0.04 0.035;
 }
@@ -115,7 +115,7 @@
 }
 #learn .lt-ray {
   fill: none;
-  stroke-width: 0.012;
+  stroke-width: 0.010;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -126,7 +126,7 @@
 }
 #learn .lt-ray.lt-eye {
   stroke: var(--gold);
-  stroke-width: 0.016;
+  stroke-width: 0.014;
 }
 #learn .lt-ray.lt-crown {
   stroke: rgba(11, 28, 43, 0.34);
