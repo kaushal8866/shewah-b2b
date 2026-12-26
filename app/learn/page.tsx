@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LightTest from "@/components/learn/LightTest";
+import FourNumbers from "@/components/learn/FourNumbers";
 import "@/components/learn/learn.css";
 
 const SITE = "https://shewah.co";
@@ -28,7 +29,7 @@ const FAQ = [
   },
   {
     q: "What pavilion angle is inside an Excellent round brilliant grade?",
-    a: "The proportions usually published for an Excellent round brilliant are a table of 52% to 62%, a crown angle of 31.5 to 36.5 degrees, a pavilion angle of 40.6 to 41.8 degrees and a total depth of 57.5% to 63%.",
+    a: "The proportions usually published for an Excellent round brilliant are a table of 52% to 62%, a crown angle of 31.5 to 36.5 degrees, a pavilion angle of 40.6 to 41.8 degrees and a total depth of 58.6% to 64.1%.",
   },
   {
     q: "What is total internal reflection in a diamond?",
@@ -123,6 +124,8 @@ export default function LearnPage() {
         </div>
       </section>
 
+      <FourNumbers />
+
       <article className="prose">
         <h2 className="serif">Why two diamonds with the same grade don&rsquo;t look the same</h2>
         <p>
@@ -136,8 +139,9 @@ export default function LearnPage() {
         <p>
           For a round brilliant, the proportions usually published against an Excellent grade are a table of
           52% to 62%, a crown angle of 31.5&deg; to 36.5&deg;, a pavilion angle of 40.6&deg; to 41.8&deg; and a
-          total depth of 57.5% to 63%. Every combination inside those windows is an Excellent stone. That is a
-          wide set of stones.
+          total depth of 58.6% to 64.1%. Every combination inside those windows is an Excellent stone. That
+          is a wide set of stones, and the narrower target a careful cutter works to is tighter still: a
+          table of 53% to 58%, a crown of 34&deg; to 35&deg;, a pavilion of 40.5&deg; to 41&deg;.
         </p>
         <p>
           The pavilion is where the light is actually returned. Diamond&rsquo;s refractive index of about 2.417
@@ -169,17 +173,41 @@ export default function LearnPage() {
         <p className="source">
           Sources: GIA, <a href="https://www.gia.edu/gia-about/4cs-cut">4Cs: Cut</a> for the statement that a
           grade covers a range of proportion sets. The proportion ranges quoted above are the GIA Excellent
-          windows as tabulated by{" "}
-          <a href="https://www.rarecarat.com/education/cut/what-are-the-ideal-gia-diamond-proportions">
-            Rare Carat&rsquo;s GIA proportions table
+          windows as published in{" "}
+          <a href="https://www.whiteflash.com/a-cut-above-diamonds/specifications-and-qualifications/">
+            Whiteflash&rsquo;s A CUT ABOVE specifications
           </a>
-          . Refractive index and critical angle from standard optical values for diamond at 589 nm.
+          , which lists GIA&rsquo;s Excellent bands beside the tighter proportions its own stones must meet.
+          Refractive index and critical angle from standard optical values for diamond at 589 nm.
         </p>
 
+      </article>
+
+      <section className="payoff">
+        <h2 className="serif">No report tells you how the stone looks.</h2>
         <p>
+          It will tell you the grade, the proportions, the colour and the clarity. It will not tell you what
+          the stone does in the light of your own shop window, which is the only place your customer ever
+          sees it.
+        </p>
+        <p>
+          So ask for video of the actual stone, in ordinary light, before it ships. Not a photograph, not the
+          stock image on a listing. A phone camera and a window is enough to tell you most of what the
+          certificate cannot.
+        </p>
+        <a
+          className="payoff-cta"
+          href="https://wa.me/919662266360?text=Hi%20Shewah%2C%20can%20you%20send%20video%20of%20the%20actual%20stone%20before%20it%20ships%3F"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Ask for the video on WhatsApp
+        </a>
+        <p className="payoff-note">Shewah quotes each job on WhatsApp, stone by stone.</p>
+        <p className="source">
           <Link href="/business">See the cuts Shewah works in &rarr;</Link>
         </p>
-      </article>
+      </section>
     </main>
   );
 }
