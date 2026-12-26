@@ -168,6 +168,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     pathname.startsWith('/order-confirmation') ||
     pathname.startsWith('/business') ||
     pathname.startsWith('/learn') ||
+    pathname.startsWith('/cuts') ||
     pathname.startsWith('/about') ||
     pathname.startsWith('/craftsmanship') ||
     pathname.startsWith('/diamonds') ||
