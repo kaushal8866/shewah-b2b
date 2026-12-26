@@ -33,16 +33,16 @@ A complete B2B operations management system for Shewah — LGD ring manufacturer
 ### Step 1 — Set up Supabase (free)
 
 1. Go to [supabase.com](https://supabase.com) → Create new project
-2. Name it `shewah-b2b`, set a strong password, choose region: South Asia
+2. Name it \`shewah-b2b\`, set a strong password, choose region: South Asia
 3. Go to **SQL Editor** → click **New Query**
-4. Paste the entire contents of `supabase/schema.sql` → click **Run**
+4. Paste the entire contents of \`supabase/schema.sql\` → click **Run**
 5. Go to **Project Settings** → **API** → copy:
-   - `Project URL` → this is your `NEXT_PUBLIC_SUPABASE_URL`
-   - `anon public` key → this is your `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+ - \`Project URL\` → this is your \`NEXT_PUBLIC_SUPABASE_URL\`
+ - \`anon public\` key → this is your \`NEXT_PUBLIC_SUPABASE_ANON_KEY\`
 
 ### Step 2 — Push to GitHub
 
-```bash
+\`\`\`bash
 # In the shewah-b2b folder:
 git init
 git add .
@@ -50,21 +50,21 @@ git commit -m "Initial commit — Shewah B2B Admin"
 git branch -M main
 git remote add origin https://github.com/YOUR_USERNAME/shewah-b2b.git
 git push -u origin main
-```
+\`\`\`
 
 ### Step 3 — Deploy to Vercel (free)
 
 1. Go to [vercel.com](https://vercel.com) → Sign up with GitHub
-2. Click **Add New Project** → import your `shewah-b2b` repo
+2. Click **Add New Project** → import your \`shewah-b2b\` repo
 3. Framework preset: **Next.js** (auto-detected)
 4. Add **Environment Variables**:
-   ```
-   NEXT_PUBLIC_SUPABASE_URL    = https://your-project.supabase.co
-   NEXT_PUBLIC_SUPABASE_ANON_KEY = your-anon-key-here
-   ```
+ \`\`\`
+ NEXT_PUBLIC_SUPABASE_URL = https://your-project.supabase.co
+ NEXT_PUBLIC_SUPABASE_ANON_KEY = your-anon-key-here
+ \`\`\`
 5. Click **Deploy** → live in 2 minutes
 
-Your app will be at: `https://shewah-b2b.vercel.app`
+Your app will be at: \`https://shewah-b2b.vercel.app\`
 
 ### Step 4 — Set up auth (add your login)
 
@@ -77,7 +77,7 @@ In Supabase dashboard:
 
 ## Local development
 
-```bash
+\`\`\`bash
 # Clone the repo
 git clone https://github.com/YOUR_USERNAME/shewah-b2b.git
 cd shewah-b2b
@@ -91,9 +91,9 @@ cp .env.example .env.local
 
 # Run development server
 npm run dev
-```
+\`\`\`
 
-App runs at `http://localhost:3000`
+App runs at \`http://localhost:3000\`
 
 ---
 
@@ -110,36 +110,36 @@ Once live, do this in order:
 
 ## File structure
 
-```
+\`\`\`
 shewah-b2b/
 ├── app/
-│   ├── page.tsx              ← Dashboard
-│   ├── partners/             ← CRM
-│   ├── orders/               ← Order pipeline
-│   ├── cad-requests/         ← CAD tracker
-│   ├── catalog/              ← Product catalog
-│   ├── gold-rates/           ← Gold rate + calculator
-│   ├── circuits/             ← Visit trip planner
-│   ├── analytics/            ← Charts and KPIs
-│   └── settings/             ← Admin config
+│ ├── page.tsx ← Dashboard
+│ ├── partners/ ← CRM
+│ ├── orders/ ← Order pipeline
+│ ├── cad-requests/ ← CAD tracker
+│ ├── catalog/ ← Product catalog
+│ ├── gold-rates/ ← Gold rate + calculator
+│ ├── circuits/ ← Visit trip planner
+│ ├── analytics/ ← Charts and KPIs
+│ └── settings/ ← Admin config
 ├── lib/
-│   ├── supabase.ts           ← DB client + types + helpers
-│   └── utils.ts              ← Formatting helpers
+│ ├── supabase.ts ← DB client + types + helpers
+│ └── utils.ts ← Formatting helpers
 └── supabase/
-    └── schema.sql            ← Full database schema
-```
+ └── schema.sql ← Full database schema
+\`\`\`
 
 ---
 
 ## Customisation
 
 **Add a new field to partners:**
-1. Add column to `supabase/schema.sql` and run in Supabase SQL editor
-2. Add the field to the `Partner` type in `lib/supabase.ts`
-3. Add the input to `app/partners/new/page.tsx`
+1. Add column to \`supabase/schema.sql\` and run in Supabase SQL editor
+2. Add the field to the \`Partner\` type in \`lib/supabase.ts\`
+3. Add the input to \`app/partners/new/page.tsx\`
 
 **Change the gold rate calculation:**
-Edit `calculateGoldRates()` in `lib/supabase.ts`
+Edit \`calculateGoldRates()\` in \`lib/supabase.ts\`
 
 **Change trade margin default:**
 Go to Settings page → update "Trade margin target"
@@ -149,3 +149,9 @@ Go to Settings page → update "Trade margin target"
 ## Support
 
 Built by Claude for Kaushal, Shewah (shewah.co)
+
+
+## Learn page
+
+`/learn` holds the interactive light-test module. It is deliberately left out of the site
+navigation while the copy and motion are reviewed.
