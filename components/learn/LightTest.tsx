@@ -7,6 +7,7 @@ const TABLE_PCT = 57;
 const CROWN_DEG = 34.5;
 const A_PAVILION = 40.9;
 const CONE = 25;
+const RAYS = 7;
 
 const WINDOW_MIN = 40.6;
 const WINDOW_MAX = 41.8;
@@ -49,8 +50,8 @@ function Stone({ trace, tag }: { trace: Trace; tag: string }) {
 export default function LightTest() {
   const [pavilion, setPavilion] = useState(WINDOW_MAX);
 
-  const a = useMemo(() => traceStone({ tablePct: TABLE_PCT, crownDeg: CROWN_DEG, pavilionDeg: A_PAVILION }, CONE), []);
-  const b = useMemo(() => traceStone({ tablePct: TABLE_PCT, crownDeg: CROWN_DEG, pavilionDeg: pavilion }, CONE), [pavilion]);
+  const a = useMemo(() => traceStone({ tablePct: TABLE_PCT, crownDeg: CROWN_DEG, pavilionDeg: A_PAVILION }, CONE, RAYS), []);
+  const b = useMemo(() => traceStone({ tablePct: TABLE_PCT, crownDeg: CROWN_DEG, pavilionDeg: pavilion }, CONE, RAYS), [pavilion]);
 
   const insideWindow = pavilion >= WINDOW_MIN && pavilion <= WINDOW_MAX;
 
