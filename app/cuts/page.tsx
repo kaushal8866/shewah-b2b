@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
+import { cutSlugs } from "@/lib/cutSlug";
 import "@/components/cuts/cuts.css";
 
 export const dynamic = "force-dynamic";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   alternates: { canonical: `${SITE}/cuts` },
 };
 
-type Cut = {
+export type Cut = {
   id: string;
   code: string | null;
   name: string;
@@ -34,6 +35,7 @@ async function getCuts(): Promise<Cut[]> {
 
 export default async function CutsPage() {
   const cuts = await getCuts();
+  const slugs = cutSlugs(cuts);
 
   return (
     <main className="cuts-page">
@@ -52,7 +54,7 @@ export default async function CutsPage() {
         <ul className="cuts-grid">
           {cuts.map((cut) => (
             <li key={cut.id} className="cuts-card">
-              <Link href={`/cuts/${cut.slug || cut.id}`} className="cuts-card-link">
+              <Link href={`/cuts/${slugs.get(cut.id)}`} className="cuts-card-link">
                 <span className="cuts-card-image">
                   {cut.photo_urls && cut.photo_urls[0] ? (
                     // eslint-disable-next-line @next/next/no-img-element
