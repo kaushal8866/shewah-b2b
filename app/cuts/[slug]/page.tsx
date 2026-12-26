@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
+import { cutSlugs } from "@/lib/cutSlug";
 import "@/components/cuts/cuts.css";
 
 export const dynamic = "force-dynamic";
@@ -31,23 +32,34 @@ function safeKey(raw: string): string | null {
   return /^[A-Za-z0-9._-]{1,80}$/.test(raw) ? raw : null;
 }
 
-async function getCut(key: string): Promise<Cut | null> {
+async function getCuts(): Promise<Cut[]> {
   const { data } = await supabaseAdmin
     .from("products")
     .select("id, code, name, slug, photo_urls, description, attributes")
     .ilike("category", "cuts")
-    .eq("is_active", true)
-    .or(`slug.eq.${key},code.eq.${key},id.eq.${key}`)
-    .limit(1);
-  const row = Array.isArray(data) ? data[0] : data;
-  return (row as Cut) || null;
+    .eq("is_active", true);
+  return (data || []) as Cut[];
+}
+
+async function resolve(rawKey: string): Promise<{ cut: Cut | null; href: string | null }> {
+  const key = safeKey(rawKey);
+  if (!key) return { cut: null, href: null };
+  const cuts = await getCuts();
+  const slugs = cutSlugs(cuts);
+  const lower = key.toLowerCase();
+  const cut =
+    cuts.find((c) => (slugs.get(c.id) || "").toLowerCase() === lower) ||
+    cuts.find((c) => (c.slug || "").toLowerCase() === lower) ||
+    cuts.find((c) => (c.code || "").toLowerCase() === lower) ||
+    cuts.find((c) => c.id === key) ||
+    null;
+  return { cut, href: cut ? slugs.get(cut.id) || null : null };
 }
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const key = safeKey(decodeURIComponent(params.slug));
-  const cut = key ? await getCut(key) : null;
+  const { cut, href } = await resolve(decodeURIComponent(params.slug));
   if (!cut) return { title: "Cut not found | Shewah" };
-  const url = `${SITE}/cuts/${cut.slug || cut.id}`;
+  const url = `${SITE}/cuts/${href || cut.id}`;
   return {
     title: `${cut.name}${cut.code ? ` (${cut.code})` : ""} | Shewah`,
     description: `${cut.name}, from the Shewah cut library. Ask about this cut on WhatsApp.`,
@@ -57,9 +69,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 }
 
 export default async function CutPage({ params }: { params: { slug: string } }) {
-  const key = safeKey(decodeURIComponent(params.slug));
-  if (!key) notFound();
-  const cut = await getCut(key);
+  const { cut } = await resolve(decodeURIComponent(params.slug));
   if (!cut) notFound();
 
   const attrs = (cut.attributes || {}) as Record<string, unknown>;
