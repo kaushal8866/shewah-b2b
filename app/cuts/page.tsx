@@ -28,7 +28,6 @@ async function getCuts(): Promise<Cut[]> {
     .select("id, code, name, slug, photo_urls")
     .ilike("category", "cuts")
     .eq("is_active", true)
-    .eq("d2c_status", "published")
     .order("name", { ascending: true });
   return (data || []) as Cut[];
 }
