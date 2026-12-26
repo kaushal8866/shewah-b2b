@@ -102,7 +102,7 @@ export default function LearnPage() {
 
         <div className="method">
           <b>What this is.</b> A two-dimensional slice through the middle of a round brilliant: table, two
-          crown facets, two pavilion facets. Eleven parallel rays enter perpendicular to the table and are
+          crown facets, two pavilion facets. Seven parallel rays enter perpendicular to the table and are
           traced with Snell&rsquo;s law at every facet, reflecting whenever they strike an internal facet at
           more than the critical angle. Refractive index 2.417, critical angle 24.44&deg;. A ray counts as
           reaching the viewer if it leaves through the table or crown within 25&deg; of vertical.
