@@ -47,6 +47,8 @@ export type Trace = {
   leave: number;
   /** Rays that leave through the pavilion. */
   leak: number;
+  /** Typical angle from vertical at which returned rays leave the crown. */
+  crownAngle: number | null;
   total: number;
   /** Half-width of the table, in stone coordinates. */
   tableHalf: number;
@@ -160,6 +162,13 @@ export function traceStone(props: Proportions, coneDeg = 25, rayCount = 11): Tra
     const x = -0.8 * t + (1.6 * t * i) / (rayCount - 1);
     rays.push(traceRay(x, props, coneDeg));
   }
+  const crownAngles = rays
+    .filter((r) => (r.outcome === "eye" || r.outcome === "crown") && r.exitAngle !== null)
+    .map((r) => Math.abs(r.exitAngle as number))
+    .sort((a, b) => a - b);
+  const crownAngle = crownAngles.length
+    ? crownAngles[Math.floor(crownAngles.length / 2)]
+    : null;
   return {
     rays,
     outline: [
@@ -172,6 +181,7 @@ export function traceStone(props: Proportions, coneDeg = 25, rayCount = 11): Tra
     toEye: rays.filter((r) => r.outcome === "eye").length,
     leave: rays.filter((r) => r.outcome !== "lost").length,
     leak: rays.filter((r) => r.outcome === "leak").length,
+    crownAngle,
     total: rayCount,
     tableHalf: t,
     crownHeight: ch,
