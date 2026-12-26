@@ -64,7 +64,7 @@ export default function LightTest() {
             <span className="lt-grade">EX · EX · EX</span>
             <span className="lt-num">pavilion {A_PAVILION.toFixed(1)}°</span>
             <span className="lt-read">
-              {a.toEye} of {a.total} rays leave within {CONE}° of vertical
+              returned light leaves the crown {a.crownAngle === null ? "—" : `${a.crownAngle.toFixed(0)}°`} off vertical
             </span>
           </figcaption>
         </figure>
@@ -77,8 +77,7 @@ export default function LightTest() {
             <span className="lt-grade">EX · EX · EX</span>
             <span className="lt-num">pavilion {pavilion.toFixed(1)}°</span>
             <span className="lt-read">
-              {b.toEye} of {b.total} rays leave within {CONE}° of vertical
-              {b.leak > 0 ? `, ${b.leak} leave through the pavilion` : ""}
+              returned light leaves the crown {b.crownAngle === null ? "—" : `${b.crownAngle.toFixed(0)}°`} off vertical
             </span>
           </figcaption>
         </figure>
