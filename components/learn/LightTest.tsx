@@ -3,6 +3,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { traceStone, type Trace } from "./lightTrace";
 
+/* Stone B arrives on the contrast: it starts where the fixed stone sits and the
+   sweep lands on 41.8, so the module opens on the difference between the two
+   stones rather than on two identical ones. */
 const TABLE_PCT = 57;
 const CROWN_DEG = 34.5;
 const A_PAVILION = 40.9;
