@@ -304,6 +304,9 @@ export default function NewProductPage() {
   }, [])
 
   const isSilver = form.metal_type === 'silver'
+  // Cuts are shapes, not pieces: no metal, no labour, no certificate, so they record
+  // without a price and the catalogue shows them as price on request.
+  const isCut = form.category.trim().toLowerCase() === 'cuts'
   const weight22 = isSilver
     ? (getMetalWeight(metalWeights, refKarat, 'default') || 0)
     : (getMetalWeight(metalWeights, '22K', refColor) || 0)
@@ -320,7 +323,7 @@ export default function NewProductPage() {
   const silverTrade = zeroExtraMargin ? silverB2B_cogs : Math.round(silverB2BCost + (totalDiamondCost * 1.28) + makingCharges + igiCost)
   const silverMrp = zeroExtraMargin ? silverB2B_cogs : Math.round(silverB2BCost + (totalDiamondCost * 1.28 * 1.40) + makingCharges + igiCost)
 
-  const pricing = isSilver ? [
+  const pricing: any[] = isCut ? [] : isSilver ? [
     {
       karat: 'Silver',
       weight: weight22,
@@ -903,7 +906,7 @@ export default function NewProductPage() {
       router.push('/catalog')
     } else {
       if (!form.code || !form.name) { alert('Product code and name are required'); return }
-      if (!weight22) { alert('Net weight is required'); return }
+      if (!isCut && !weight22) { alert('Net weight is required'); return }
       
       const selectedCategory = categories.find(c => c.name.toLowerCase() === form.category.toLowerCase())
       const schema = selectedCategory?.attribute_schema || []
@@ -941,11 +944,11 @@ export default function NewProductPage() {
         metal_weights: metalWeights,
         ref_karat: refKarat,
         ref_color: refColor,
-        karat_pricing,
-        igi_cert_cost: igiCost,
-        trade_price: activeTradePrice, mrp_suggested: activeMrp,
-        priced_at_rate: isSilver ? null : (goldRate || null),
-        priced_at: new Date().toISOString(),
+        karat_pricing: isCut ? {} : karat_pricing,
+        igi_cert_cost: isCut ? null : igiCost,
+        trade_price: isCut ? null : activeTradePrice, mrp_suggested: isCut ? null : activeMrp,
+        priced_at_rate: isCut || isSilver ? null : (goldRate || null),
+        priced_at: isCut ? null : new Date().toISOString(),
         delivery_days: form.delivery_days && !isNaN(parseInt(form.delivery_days, 10)) ? parseInt(form.delivery_days, 10) : null,
         d2c_crafting_lead_days: form.delivery_days && !isNaN(parseInt(form.delivery_days, 10)) ? parseInt(form.delivery_days, 10) : null,
         models_available: form.models_available, photo_urls: photoUrls,
