@@ -23,6 +23,7 @@ function isPublicMarketing(pathname: string): boolean {
     pathname.startsWith('/order-confirmation') ||
     pathname.startsWith('/business') ||
     pathname.startsWith('/learn') ||
+    pathname.startsWith('/cuts') ||
     pathname.startsWith('/about') ||
     pathname.startsWith('/craftsmanship') ||
     pathname.startsWith('/diamonds') ||
