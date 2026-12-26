@@ -100,9 +100,15 @@ export async function getD2CCatalog(options: D2CCatalogQuery) {
   // When showing 'all' creations without search, show sets together as unified creations
   // rather than fragmenting individual components as duplicate cards.
   // Set components stay hidden ONLY when d2c_details.is_component_of_set is explicitly true.
+  // Cuts are a library of shapes, not pieces in the jewellery catalogue. They live at /cuts,
+  // and must never appear in All Masterworks whatever their publish toggle says.
+  const jewelleryProducts = (products || []).filter(
+    (p: any) => String(p.category || '').trim().toLowerCase() !== 'cuts'
+  )
+
   let visibleProducts = (!category || category === 'all') && !search
-    ? (products || []).filter(p => !isExplicitSetComponent(p))
-    : (products || [])
+    ? jewelleryProducts.filter(p => !isExplicitSetComponent(p))
+    : jewelleryProducts
 
   if (hideUnpriced) {
     visibleProducts = visibleProducts.filter(p => Number(p.trade_price || p.mrp_suggested) > 0)
