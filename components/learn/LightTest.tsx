@@ -53,8 +53,6 @@ export default function LightTest() {
   const a = useMemo(() => traceStone({ tablePct: TABLE_PCT, crownDeg: CROWN_DEG, pavilionDeg: A_PAVILION }, CONE, RAYS), []);
   const b = useMemo(() => traceStone({ tablePct: TABLE_PCT, crownDeg: CROWN_DEG, pavilionDeg: pavilion }, CONE, RAYS), [pavilion]);
 
-  const insideWindow = pavilion >= WINDOW_MIN && pavilion <= WINDOW_MAX;
-
   return (
     <div className="lt">
       <div className="lt-pair">
@@ -94,21 +92,21 @@ export default function LightTest() {
         <input
           id="lt-pavilion"
           type="range"
-          min={36}
-          max={45}
+          min={WINDOW_MIN}
+          max={WINDOW_MAX}
           step={0.1}
           value={pavilion}
           onChange={(event) => setPavilion(Number(event.target.value))}
           aria-describedby="lt-window"
         />
         <div className="lt-scale" aria-hidden="true">
-          <span>36°</span>
-          <span className="lt-window-mark" style={{ left: `${((WINDOW_MIN - 36) / 9) * 100}%`, width: `${((WINDOW_MAX - WINDOW_MIN) / 9) * 100}%` }} />
-          <span>45°</span>
+          <span>{WINDOW_MIN.toFixed(1)}°</span>
+          <span>{WINDOW_MAX.toFixed(1)}°</span>
         </div>
         <p id="lt-window" className="lt-note">
-          The shaded band on the track is the 40.6° to 41.8° pavilion angle that sits inside an Excellent
-          round brilliant grade. {insideWindow ? "B is inside that band right now." : "B is outside that band right now, which is no longer an Excellent stone."}
+          Both ends of this slider sit inside an Excellent round brilliant grade: 40.6&deg; to 41.8&deg; is
+          the pavilion range published for it. Move the slider and stone B&rsquo;s grade never changes. Only
+          where the light goes does.
         </p>
       </div>
     </div>
