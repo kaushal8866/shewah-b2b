@@ -318,3 +318,137 @@ export async function notifyNewD2cConsultation(c: ConsultationPayload): Promise<
   return { email: emailOutcome, whatsapp: whatsappOutcome }
 }
 
+
+// ---------------------------------------------------------------------------
+// Ring sizing help requests from /ring-size-guide.
+// ---------------------------------------------------------------------------
+
+/** The inbox the sizing requests go to. Nothing is shipped, so this is a reply-to-customer job. */
+const SIZING_HELP_INBOX = 'care@shewah.co'
+
+export type SizingHelpPayload = {
+  reference: string
+  fullName: string
+  email: string
+  phone: string
+  ringStyle: string
+  targetDate?: string | null
+}
+
+function buildSizingHelpText(p: SizingHelpPayload): string {
+  return [
+    'New ring sizing help request from /ring-size-guide.',
+    '',
+    `Reference   : ${p.reference}`,
+    `Name        : ${p.fullName}`,
+    `Phone       : ${p.phone}`,
+    `Email       : ${p.email}`,
+    `Ring        : ${p.ringStyle}`,
+    `Target date : ${p.targetDate || '—'}`,
+    '',
+    'Nothing is posted to this customer. Reply on WhatsApp to help them get the size right.',
+    '',
+    `Open in admin: ${(process.env.NEXTAUTH_URL || '').replace(/\/$/, '')}/enquiries`,
+  ].join('\n')
+}
+
+function buildSizingHelpWhatsappText(p: SizingHelpPayload): string {
+  return [
+    'New Shewah sizing help request',
+    '',
+    p.fullName,
+    `Phone: ${p.phone}`,
+    `Ring: ${p.ringStyle}`,
+    p.targetDate ? `Target: ${p.targetDate}` : '',
+    `Ref: ${p.reference}`,
+    'Reply on WhatsApp. Nothing is posted.',
+  ].filter(Boolean).join('\n')
+}
+
+/**
+ * Notify the concierge that someone asked for sizing help. Never throws: the caller stores
+ * the per-channel outcome so a silent failure shows up in the admin.
+ */
+export async function notifySizingHelpRequest(p: SizingHelpPayload): Promise<{
+  email: DispatchOutcome
+  whatsapp: DispatchOutcome
+}> {
+  const s = await loadSettings()
+  const at = new Date().toISOString()
+
+  let emailOutcome: DispatchOutcome = { sent: false, error: 'disabled', at }
+  if (s.emailEnabled && process.env.RESEND_API_KEY && s.emailFrom) {
+    try {
+      const recipients = Array.from(new Set(
+        [SIZING_HELP_INBOX, ...s.emailTo.split(/[,;\s]+)]
+          .map((x) => x.trim())
+          .filter(Boolean),
+      ))
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        },
+        body: JSON.stringify({
+          from: s.emailFrom,
+          to: recipients,
+          reply_to: p.email,
+          subject: `Sizing help request - ${p.fullName} - ${p.ringStyle}`,
+          text: buildSizingHelpText(p),
+        }),
+      })
+      if (res.ok) {
+        emailOutcome = { sent: true, error: null, at }
+      } else {
+        const txt = await res.text().catch(() => '')
+        emailOutcome = { sent: false, error: `Resend ${res.status}: ${txt.slice(0, 200)}`, at }
+      }
+    } catch (e: any) {
+      emailOutcome = { sent: false, error: e?.message || 'network error', at }
+    }
+  } else if (!process.env.RESEND_API_KEY) {
+    emailOutcome = { sent: false, error: 'RESEND_API_KEY not set', at }
+  } else if (!s.emailFrom) {
+    emailOutcome = { sent: false, error: 'no from address configured', at }
+  }
+
+  let whatsappOutcome: DispatchOutcome = { sent: false, error: 'disabled', at }
+  const token = process.env.META_WHATSAPP_ACCESS_TOKEN
+  const phoneId = process.env.META_WHATSAPP_PHONE_NUMBER_ID
+  if (s.whatsappEnabled && token && phoneId && s.whatsappTo) {
+    const recipients = s.whatsappTo.split(/[,;\s]+/).map((x) => x.replace(/\D/g, '')).filter(Boolean)
+    if (recipients.length > 0) {
+      const message = buildSizingHelpWhatsappText(p)
+      let firstError: string | null = null
+      let anySent = false
+      for (const to of recipients) {
+        try {
+          const res = await fetch(`https://graph.facebook.com/v20.0/${phoneId}/messages`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+            body: JSON.stringify({
+              messaging_product: 'whatsapp',
+              to,
+              type: 'text',
+              text: { preview_url: false, body: message },
+            }),
+          })
+          if (res.ok) {
+            anySent = true
+          } else {
+            const txt = await res.text().catch(() => '')
+            if (!firstError) firstError = `Meta ${res.status}: ${txt.slice(0, 200)}`
+          }
+        } catch (e: any) {
+          if (!firstError) firstError = e?.message || 'network error'
+        }
+      }
+      whatsappOutcome = anySent ? { sent: true, error: firstError, at } : { sent: false, error: firstError || 'unknown', at }
+    } else {
+      whatsappOutcome = { sent: false, error: 'no valid recipient numbers', at }
+    }
+  }
+
+  return { email: emailOutcome, whatsapp: whatsappOutcome }
+}
