@@ -2,8 +2,8 @@ import React, { cache } from 'react'
 import { Metadata } from 'next'
 import { notFound, redirect, RedirectType } from 'next/navigation'
 import Link from 'next/link'
-import { supabaseAdmin } from '@/lib/supabaseAdmin'
-import { getBlogSettings } from '@/lib/blog/storage'
+import { supabasePublic } from '@/lib/supabasePublic'
+import { getBlogSettingsCached } from '@/lib/blog/storage'
 import StoreHeader from '@/components/d2c/StoreHeader'
 import StoreFooter from '@/components/d2c/StoreFooter'
 import {
@@ -20,7 +20,7 @@ import { format } from 'date-fns'
 import { EditorialArticleBodyRenderer, EditorialMediaFigure } from '@/lib/blog/renderer'
 import { isInternalTestBlogArtifact, type BlogMediaAttachment } from '@/lib/blog/types'
 
-export const revalidate = 60
+export const revalidate = 3600
 
 interface BlogPostProps {
   params: {
@@ -38,14 +38,14 @@ const fetchPublicArticle = cache(async function fetchPublicArticle(slug: string)
   const cleanSlug = slug.toLowerCase().trim()
   const now = new Date().toISOString()
 
-  const [settings, { data: redirectRow }, { data: article }] = await Promise.all([
-    getBlogSettings(),
-    supabaseAdmin
+  const [settings, redirectResult, articleResult] = await Promise.all([
+    getBlogSettingsCached(),
+    supabasePublic
       .from('blog_slug_redirects')
       .select('new_slug')
       .eq('old_slug', cleanSlug)
       .maybeSingle(),
-    supabaseAdmin
+    supabasePublic
       .from('blog_articles')
       .select('*')
       .eq('slug', cleanSlug)
@@ -53,6 +53,18 @@ const fetchPublicArticle = cache(async function fetchPublicArticle(slug: string)
       .lte('published_at', now)
       .maybeSingle(),
   ])
+
+  // A database failure must throw, never fall through to notFound(): a cached 404 on a
+  // live post is the December failure and would outlast the outage.
+  if (redirectResult.error) {
+    throw new Error(`[blog] slug redirect query failed: ${redirectResult.error.message}`)
+  }
+  if (articleResult.error) {
+    throw new Error(`[blog] article query failed: ${articleResult.error.message}`)
+  }
+
+  const redirectRow = redirectResult.data
+  const article = articleResult.data
 
   if (settings.is_blog_enabled === false) {
     return null
@@ -67,11 +79,15 @@ const fetchPublicArticle = cache(async function fetchPublicArticle(slug: string)
   }
 
   // Fetch exact live revision snapshot
-  const { data: revision } = await supabaseAdmin
+  const { data: revision, error: revisionError } = await supabasePublic
     .from('blog_revisions')
     .select('*')
     .eq('id', article.live_revision_id)
     .maybeSingle()
+
+  if (revisionError) {
+    throw new Error(`[blog] revision query failed: ${revisionError.message}`)
+  }
 
   if (!revision || isInternalTestBlogArtifact(revision)) {
     return null
@@ -145,7 +161,7 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
   const now = new Date().toISOString()
 
   // Query related published articles in the same category
-  const { data: rawRelatedArticles } = await supabaseAdmin
+  const { data: rawRelatedArticles, error: relatedError } = await supabasePublic
     .from('blog_articles')
     .select('id, slug, title, hero_image_url, hero_image_alt, reading_time_minutes, published_at, live_revision_id')
     .eq('category', article.category)
@@ -155,6 +171,10 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
     .neq('id', article.id)
     .order('published_at', { ascending: false })
     .limit(5)
+
+  if (relatedError) {
+    throw new Error(`[blog] related articles query failed: ${relatedError.message}`)
+  }
 
   const relatedArticles = (rawRelatedArticles || [])
     .filter((rel) => !isInternalTestBlogArtifact(rel))
