@@ -96,6 +96,32 @@ const fetchPublicArticle = cache(async function fetchPublicArticle(slug: string)
   return { article, revision }
 })
 
+export async function generateStaticParams() {
+  // Pre-render the published posts at build time. Only what is publicly live right now:
+  // status published, a live revision, a publish date that has already passed, and not an
+  // internal test fixture. Drafts and scheduled posts are never listed here, so they can
+  // never be baked into the build.
+  //
+  // dynamicParams stays true, so an old slug, a redirect target or a post published after
+  // the build still renders on demand, and the unpublish route's revalidatePath turns a
+  // taken-down post into a 404 on the next request.
+  const now = new Date().toISOString()
+  const { data, error } = await supabasePublic
+    .from('blog_articles')
+    .select('slug, status, live_revision_id, published_at')
+    .eq('status', 'published')
+    .not('live_revision_id', 'is', null)
+    .lte('published_at', now)
+
+  if (error) {
+    throw new Error(`[blog] generateStaticParams query failed: ${error.message}`)
+  }
+
+  return (data || [])
+    .filter((a: any) => a && a.slug && !isInternalTestBlogArtifact(a))
+    .map((a: any) => ({ slug: String(a.slug).trim().toLowerCase() }))
+}
+
 export async function generateMetadata({ params }: BlogPostProps): Promise<Metadata> {
   const data = await fetchPublicArticle(params.slug)
   if (!data) {
