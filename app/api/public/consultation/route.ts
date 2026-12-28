@@ -259,7 +259,7 @@ export async function POST(req: NextRequest) {
       .insert({
         enquiry_id: enquiry.id,
         actor_id: null,
-        type: 'notification',
+        type: 'note',
         payload: {
           summary: `Concierge notified - email: ${emailState}; whatsapp: ${whatsappState}`,
           email: notify.email,
@@ -276,7 +276,7 @@ export async function POST(req: NextRequest) {
       .insert({
         enquiry_id: enquiry.id,
         actor_id: null,
-        type: 'notification',
+        type: 'note',
         payload: { summary: `Concierge notification threw: ${(notifyErr as any)?.message || 'unknown'}` },
       })
       .then(() => {}, () => {})
