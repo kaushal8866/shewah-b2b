@@ -34,18 +34,14 @@ export default function RingSizeGuidePage() {
   // --- State: Master Matrix Search ---
   const [tableSearch, setTableSearch] = useState('')
 
-  // --- State: Sizer Kit Form ---
+  // --- State: Sizing help request ---
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
     phone: '',
-    street: '',
-    city: '',
-    state: '',
-    postalCode: '',
-    country: 'United States',
-    ringStyle: 'Engagement Ring',
+    ringStyle: 'Solitaire Engagement Ring',
     targetDate: '',
+    website: '', // honeypot, a real person never fills this
   })
   const [formSubmitting, setFormSubmitting] = useState(false)
   const [formSuccessRef, setFormSuccessRef] = useState<string | null>(null)
@@ -69,7 +65,7 @@ export default function RingSizeGuidePage() {
     )
   }, [tableSearch])
 
-  // Handle sizer kit submission
+  // Handle sizing help submission
   const handleSizerSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setFormSubmitting(true)
@@ -82,12 +78,12 @@ export default function RingSizeGuidePage() {
         body: JSON.stringify(formData),
       })
       const data = await res.json()
-      if (!res.ok || !data.ok) {
-        throw new Error(data.error || 'Failed to submit request.')
+      if (!res.ok || !data.ok || !data.reference) {
+        throw new Error(data.error || 'We could not send your request just now. Please email concierge@shewah.co and we will help you directly.')
       }
-      setFormSuccessRef(data.reference || 'SHW-CONFIRMED')
+      setFormSuccessRef(data.reference)
     } catch (err: any) {
-      setFormError(err.message || 'Something went wrong. Please reach out to concierge@shewah.com')
+      setFormError(err.message || 'We could not send your request just now. Please email concierge@shewah.co and we will help you directly.')
     } finally {
       setFormSubmitting(false)
     }
@@ -113,7 +109,7 @@ export default function RingSizeGuidePage() {
     },
     {
       q: '5. How can I get personal assistance from the Bespoke Atelier?',
-      a: 'Our master gemologists and customer care concierge are available via email at concierge@shewah.com, direct WhatsApp, or private virtual video appointment. We can inspect reference photos of your hands, verify measurements from an existing ring, or guide you step-by-step through the sizing process.',
+      a: 'Our master gemologists and customer care concierge are available via email at concierge@shewah.co, direct WhatsApp, or private virtual video appointment. We can inspect reference photos of your hands, verify measurements from an existing ring, or guide you step-by-step through the sizing process.',
     },
   ]
 
@@ -761,6 +757,169 @@ export default function RingSizeGuidePage() {
                 </div>
               )
             })}
+          </div>
+        </section>
+
+        {/* ================= SIZING HELP REQUEST ================= */}
+        <section id="sizing-help" className="py-16 px-4 sm:px-6 lg:px-8 bg-[#051F34] text-white">
+          <div className="max-w-3xl mx-auto space-y-8">
+            <div className="text-center space-y-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 rounded-full text-[10px] uppercase tracking-[0.25em] text-[#CB9274]">
+                <HeartHandshake className="w-3.5 h-3.5" />
+                <span>Complimentary Concierge Service</span>
+              </div>
+              <h2 className="font-serif text-2xl sm:text-4xl text-white font-normal">
+                Ask our concierge for sizing help
+              </h2>
+              <p className="text-xs sm:text-sm text-stone-300 leading-relaxed max-w-xl mx-auto">
+                Tell us about the ring and we will help you get the size right. Our concierge replies on
+                WhatsApp within one working day. Nothing is sent by post, so there is nothing to wait for.
+              </p>
+            </div>
+
+            {formSuccessRef ? (
+              <div className="bg-white/10 border border-[#CB9274]/40 p-8 text-center space-y-4 max-w-md mx-auto">
+                <div className="w-12 h-12 rounded-full bg-[#CB9274] text-[#051F34] flex items-center justify-center mx-auto">
+                  <Check className="w-6 h-6 stroke-[3]" />
+                </div>
+                <h3 className="font-serif text-2xl text-white font-medium">
+                  Request received
+                </h3>
+                <p className="text-xs text-stone-300 leading-relaxed">
+                  Thank you. Your request is with our concierge, and we will message you on WhatsApp
+                  within one working day to help you get the size right. Nothing is being posted to you.
+                </p>
+                <div className="p-3 bg-black/40 text-xs font-mono text-[#CB9274]">
+                  Reference: {formSuccessRef}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFormSuccessRef(null)
+                    setFormError(null)
+                    setFormData({
+                      fullName: '',
+                      email: '',
+                      phone: '',
+                      ringStyle: 'Solitaire Engagement Ring',
+                      targetDate: '',
+                      website: '',
+                    })
+                  }}
+                  className="text-xs text-stone-300 underline hover:text-white"
+                >
+                  Send another request
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSizerSubmit} className="space-y-4 max-w-2xl mx-auto">
+                {formError && (
+                  <div className="p-3 bg-red-950/60 border border-red-500/50 text-xs text-red-200">
+                    {formError}
+                  </div>
+                )}
+
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  value={formData.website}
+                  onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                  className="hidden"
+                />
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-[11px] uppercase tracking-wider text-stone-300 mb-1">
+                      Full Name *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.fullName}
+                      onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                      placeholder="e.g. Katherine Vance"
+                      className="w-full bg-white/5 border border-white/20 px-4 py-2.5 text-xs text-white placeholder-stone-400 focus:outline-none focus:border-[#CB9274]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] uppercase tracking-wider text-stone-300 mb-1">
+                      Email Address *
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="katherine@example.com"
+                      className="w-full bg-white/5 border border-white/20 px-4 py-2.5 text-xs text-white placeholder-stone-400 focus:outline-none focus:border-[#CB9274]"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-[11px] uppercase tracking-wider text-stone-300 mb-1">
+                      Mobile / WhatsApp (with Country Code) *
+                    </label>
+                    <input
+                      type="tel"
+                      required
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      placeholder="+1 (555) 019-2834"
+                      className="w-full bg-white/5 border border-white/20 px-4 py-2.5 text-xs text-white placeholder-stone-400 focus:outline-none focus:border-[#CB9274]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] uppercase tracking-wider text-stone-300 mb-1">
+                      Ring Creation of Interest
+                    </label>
+                    <select
+                      value={formData.ringStyle}
+                      onChange={(e) => setFormData({ ...formData, ringStyle: e.target.value })}
+                      className="w-full bg-[#3D3528] border border-white/20 px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#CB9274]"
+                    >
+                      <option value="Solitaire Engagement Ring">Solitaire Engagement Ring</option>
+                      <option value="Classic Wedding Band">Classic Wedding Band</option>
+                      <option value="Eternity Diamond Band">Eternity Diamond Band</option>
+                      <option value="Bespoke Custom Atelier Ring">Bespoke Custom Atelier Ring</option>
+                      <option value="Men's Heritage Ring">Men&apos;s Heritage Ring</option>
+                      <option value="Undecided">Not decided yet</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] uppercase tracking-wider text-stone-300 mb-1">
+                    Target Date (optional)
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.targetDate}
+                    onChange={(e) => setFormData({ ...formData, targetDate: e.target.value })}
+                    placeholder="e.g. a proposal in March"
+                    className="w-full bg-white/5 border border-white/20 px-4 py-2.5 text-xs text-white placeholder-stone-400 focus:outline-none focus:border-[#CB9274]"
+                  />
+                </div>
+
+                <div className="pt-2 text-center">
+                  <button
+                    type="submit"
+                    disabled={formSubmitting}
+                    className="inline-flex items-center gap-2 px-8 py-3 bg-[#CB9274] text-[#051F34] uppercase tracking-wider text-xs font-semibold hover:bg-white transition-colors disabled:opacity-60"
+                  >
+                    <Send className="w-3.5 h-3.5" />
+                    {formSubmitting ? 'Sending...' : 'Request sizing help'}
+                  </button>
+                  <p className="text-[11px] text-stone-400 mt-3">
+                    We use these details only to help with your ring size. Nothing is posted to you.
+                  </p>
+                </div>
+              </form>
+            )}
           </div>
         </section>
 
