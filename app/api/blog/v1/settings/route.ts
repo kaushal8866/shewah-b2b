@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { revalidateTag } from 'next/cache'
 import { validateBlogApiAccess } from '@/lib/blog/auth'
 import { getBlogSettings } from '@/lib/blog/storage'
 import { supabaseAdmin } from '@/lib/supabaseAdmin'
@@ -79,6 +80,10 @@ export async function PATCH(req: NextRequest) {
   if (error || !updated) {
     return NextResponse.json({ error: error?.message || 'Failed to update settings' }, { status: 500 })
   }
+
+  // Public routes read the settings through a cached wrapper; drop it now so a toggle
+  // takes effect immediately instead of on the next hourly rebuild.
+  revalidateTag('blog-settings')
 
   await recordBlogAudit({
     actorType: auth.actorType,
