@@ -36,9 +36,12 @@ export async function sendWhatsApp({ toPhone, message }: NotificationPayload): P
   console.log(`[WhatsApp Notifications] Sending to: ${cleanPhone}`);
 
   if (!token || !phoneId) {
-    console.warn('[WhatsApp Notifications] Meta credentials not set. Simulated send only.');
+    // No credentials means nothing was sent. Returning true here used to tell every
+    // caller the message had gone out; a send that did not happen must not look like
+    // success. Callers that can carry on regardless say so at the call site.
+    console.warn('[WhatsApp Notifications] Meta credentials not set. Nothing was sent.');
     console.log(`[WhatsApp Notifications] Message:\n${message}\n`);
-    return true
+    return false
   }
 
   try {
