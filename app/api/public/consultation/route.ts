@@ -237,7 +237,7 @@ export async function POST(req: NextRequest) {
 
   // Step 4: Dispatch internal notifications (email/WhatsApp)
   try {
-    await notifyNewD2cConsultation({
+    const notify = await notifyNewD2cConsultation({
       id: enquiry.id,
       full_name: first_name,
       whatsapp: normalizedWhatsapp,
@@ -248,8 +248,38 @@ export async function POST(req: NextRequest) {
       jewellery_type: typeText || 'N/A',
       preferred_contact: preferred_contact
     })
+
+    // Record how the notification went on the enquiry itself. Without this a
+    // consultation arrives, nobody is told, and there is no trace anywhere a
+    // human looks - which is how leads went missing before.
+    const emailState = notify.email.sent ? 'sent' : `FAILED (${notify.email.error || 'unknown'})`
+    const whatsappState = notify.whatsapp.sent ? 'sent' : `FAILED (${notify.whatsapp.error || 'unknown'})`
+    const { error: notifyActivityErr } = await supabaseAdmin
+      .from('customer_enquiry_activity')
+      .insert({
+        enquiry_id: enquiry.id,
+        actor_id: null,
+        type: 'notification',
+        payload: {
+          summary: `Concierge notified - email: ${emailState}; whatsapp: ${whatsappState}`,
+          email: notify.email,
+          whatsapp: notify.whatsapp,
+        },
+      })
+    if (notifyActivityErr) {
+      console.error('[consultation] notification record failure:', notifyActivityErr)
+    }
   } catch (notifyErr) {
     console.error('[consultation] Notification failure:', notifyErr)
+    await supabaseAdmin
+      .from('customer_enquiry_activity')
+      .insert({
+        enquiry_id: enquiry.id,
+        actor_id: null,
+        type: 'notification',
+        payload: { summary: `Concierge notification threw: ${(notifyErr as any)?.message || 'unknown'}` },
+      })
+      .then(() => {}, () => {})
   }
 
   // Step 5: Meta Conversions API.
