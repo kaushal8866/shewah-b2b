@@ -100,6 +100,27 @@ export async function POST(
     validUntil: quote.valid_until,
   })
 
+  // 6. Record how the dispatch went. Best-effort on purpose: the token and the
+  // 'sent' status above are already committed, and a failure to write the
+  // outcome must not undo a share that has already gone out. Columns added by
+  // supabase/migrations/007_quote_share_notify.sql.
+  const dispatchChannel = shareResult.reason ? 'none' : 'whatsapp_webhook'
+  const dispatchError = shareResult.reason
+    ? shareResult.reason
+    : (shareResult.ok ? null : (shareResult.body || 'unknown'))
+  const notifiedAt = !shareResult.reason && shareResult.ok ? new Date().toISOString() : null
+  const { error: dispatchRecordError } = await supabaseAdmin
+    .from('quotes')
+    .update({
+      share_notify_channel: dispatchChannel,
+      share_notify_error: dispatchError,
+      share_notified_at: notifiedAt,
+    })
+    .eq('id', id)
+  if (dispatchRecordError) {
+    console.error('[quote send] dispatch outcome not recorded:', dispatchRecordError.message)
+  }
+
   return NextResponse.json({
     success: true,
     token,
