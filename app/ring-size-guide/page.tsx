@@ -79,11 +79,11 @@ export default function RingSizeGuidePage() {
       })
       const data = await res.json()
       if (!res.ok || !data.ok || !data.reference) {
-        throw new Error(data.error || 'We could not send your request just now. Please email concierge@shewah.co and we will help you directly.')
+        throw new Error(data.error || 'We could not send your request just now. Please email care@shewah.co and we will help you directly.')
       }
       setFormSuccessRef(data.reference)
     } catch (err: any) {
-      setFormError(err.message || 'We could not send your request just now. Please email concierge@shewah.co and we will help you directly.')
+      setFormError(err.message || 'We could not send your request just now. Please email care@shewah.co and we will help you directly.')
     } finally {
       setFormSubmitting(false)
     }
@@ -109,7 +109,7 @@ export default function RingSizeGuidePage() {
     },
     {
       q: '5. How can I get personal assistance from the Bespoke Atelier?',
-      a: 'Our master gemologists and customer care concierge are available via email at concierge@shewah.co, direct WhatsApp, or private virtual video appointment. We can inspect reference photos of your hands, verify measurements from an existing ring, or guide you step-by-step through the sizing process.',
+      a: 'Our master gemologists and customer care concierge are available via email at care@shewah.co, direct WhatsApp, or private virtual video appointment. We can inspect reference photos of your hands, verify measurements from an existing ring, or guide you step-by-step through the sizing process.',
     },
   ]
 
@@ -773,7 +773,7 @@ export default function RingSizeGuidePage() {
               </h2>
               <p className="text-xs sm:text-sm text-stone-300 leading-relaxed max-w-xl mx-auto">
                 Tell us about the ring and we will help you get the size right. Our concierge replies on
-                WhatsApp within one working day. Nothing is sent by post, so there is nothing to wait for.
+                WhatsApp.
               </p>
             </div>
 
@@ -786,8 +786,8 @@ export default function RingSizeGuidePage() {
                   Request received
                 </h3>
                 <p className="text-xs text-stone-300 leading-relaxed">
-                  Thank you. Your request is with our concierge, and we will message you on WhatsApp
-                  within one working day to help you get the size right. Nothing is being posted to you.
+                  Thank you. Your request is with our concierge, and we will message you on WhatsApp to
+                  help you get the size right.
                 </p>
                 <div className="p-3 bg-black/40 text-xs font-mono text-[#CB9274]">
                   Reference: {formSuccessRef}
@@ -915,7 +915,7 @@ export default function RingSizeGuidePage() {
                     {formSubmitting ? 'Sending...' : 'Request sizing help'}
                   </button>
                   <p className="text-[11px] text-stone-400 mt-3">
-                    We use these details only to help with your ring size. Nothing is posted to you.
+                    We use these details only to help with your ring size.
                   </p>
                 </div>
               </form>
@@ -938,7 +938,7 @@ export default function RingSizeGuidePage() {
             </p>
             <div className="pt-2 flex flex-wrap items-center justify-center gap-3 text-xs font-medium">
               <a
-                href="mailto:concierge@shewah.co"
+                href="mailto:care@shewah.co"
                 className="px-5 py-2.5 bg-[#051F34] text-white rounded-none uppercase tracking-wider hover:bg-stone-800 transition-colors"
               >
                 Email Concierge
