@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { supabaseAdmin } from "@/lib/supabaseAdmin";
+import { supabasePublic } from "@/lib/supabasePublic";
 import { cutSlugs } from "@/lib/cutSlug";
 import "@/components/cuts/cuts.css";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 const SITE = "https://shewah.co";
 const WHATSAPP = "919662266360";
@@ -33,11 +33,17 @@ function safeKey(raw: string): string | null {
 }
 
 async function getCuts(): Promise<Cut[]> {
-  const { data } = await supabaseAdmin
+  const { data, error } = await supabasePublic
     .from("products")
     .select("id, code, name, slug, photo_urls, description, attributes")
     .ilike("category", "cuts")
     .eq("is_active", true);
+
+  if (error) {
+    // A failed query must surface as an error, never as a cached "cut not found".
+    throw new Error(`[cuts] products query failed: ${error.message}`);
+  }
+
   return (data || []) as Cut[];
 }
 
