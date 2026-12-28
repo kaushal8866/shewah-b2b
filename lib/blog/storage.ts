@@ -1,4 +1,5 @@
 import crypto from 'crypto'
+import { unstable_cache } from 'next/cache'
 import { supabaseAdmin } from '@/lib/supabaseAdmin'
 import {
   BlogArticle,
@@ -1447,3 +1448,15 @@ async function getLatestRevisionSnapshot(
   }
 }
 
+/**
+ * Cached variant of getBlogSettings for public, cacheable routes (sitemap, blog index,
+ * post pages, feeds). The uncached function above stays as it is for admin use, where a
+ * settings change must be visible immediately.
+ *
+ * Invalidated by revalidateTag('blog-settings') from the settings update route.
+ */
+export const getBlogSettingsCached = unstable_cache(
+  async (): Promise<BlogSettings> => getBlogSettings(),
+  ['blog-settings'],
+  { revalidate: 3600, tags: ['blog-settings'] }
+)
