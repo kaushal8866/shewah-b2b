@@ -1,12 +1,12 @@
 import { NextResponse } from 'next/server'
-import { supabaseAdmin } from '@/lib/supabaseAdmin'
-import { getBlogSettings } from '@/lib/blog/storage'
+import { supabasePublic } from '@/lib/supabasePublic'
+import { getBlogSettingsCached } from '@/lib/blog/storage'
 import { isInternalTestBlogArtifact } from '@/lib/blog/types'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 export async function GET() {
-  const settings = await getBlogSettings()
+  const settings = await getBlogSettingsCached()
   if (settings.is_blog_enabled === false) {
     return new NextResponse(null, { status: 404 })
   }
@@ -14,7 +14,7 @@ export async function GET() {
   const now = new Date().toISOString()
   const baseUrl = 'https://shewah.co'
 
-  const { data: articles } = await supabaseAdmin
+  const { data: articles, error: articlesError } = await supabasePublic
     .from('blog_articles')
     .select(`
       id,
@@ -33,6 +33,10 @@ export async function GET() {
     .lte('published_at', now)
     .order('published_at', { ascending: false })
     .limit(50)
+
+  if (articlesError) {
+    throw new Error(`[feed] published articles query failed: ${articlesError.message}`)
+  }
 
   const validArticles = (articles || []).filter(
     (art: any) =>
