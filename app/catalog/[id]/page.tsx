@@ -540,9 +540,16 @@ export default function CatalogProductEditPage() {
 
     setSaving(true)
 
-    // Save/upsert Reseller floor price using markup percentage over cogs
+    // Save/upsert Reseller floor price using markup percentage over cogs.
+    //
+    // A product with no cost basis has no floor price to publish. Writing a row
+    // at zero is not a zero price, it is the absence of one being read as a
+    // price, and the row itself is what lists the product in the reseller
+    // catalog - so creating one is a publishing decision, not a side effect of
+    // pressing Save. Products that do have a cost basis keep the old behaviour.
     const markupVal = parseFloat(floorMarkupPercent)
-    if (!isNaN(markupVal) && markupVal >= 0) {
+    const hasCostBasis = cogs22 > 0
+    if (!isNaN(markupVal) && markupVal >= 0 && hasCostBasis) {
       const calculatedFloorRupees = cogs22 * (1 + markupVal / 100)
       const floorPaiseExact = Math.round(calculatedFloorRupees * 100)
       const { error: floorErr } = await supabase.from('reseller_product_prices').upsert({
@@ -553,6 +560,9 @@ export default function CatalogProductEditPage() {
       if (floorErr) {
         console.error('Failed to save reseller floor price:', floorErr.message)
       }
+    } else if (!isNaN(markupVal) && markupVal >= 0) {
+      // No cost basis: publish nothing and leave any existing row untouched.
+      // Clearing the markup field still removes the row below.
     } else {
       await supabase.from('reseller_product_prices').delete().eq('product_id', id)
     }
