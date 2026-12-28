@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import LightTest from "@/components/learn/LightTest";
 import FourNumbers from "@/components/learn/FourNumbers";
+import StoreHeader from "@/components/d2c/StoreHeader";
 import "@/components/learn/learn.css";
 
 const SITE = "https://shewah.co";
@@ -80,7 +81,9 @@ const jsonLd = {
 
 export default function LearnPage() {
   return (
-    <main id="learn">
+    <>
+      <StoreHeader />
+      <main id="learn">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <header className="mast">
@@ -209,5 +212,6 @@ export default function LearnPage() {
         </p>
       </section>
     </main>
+    </>
   );
 }
