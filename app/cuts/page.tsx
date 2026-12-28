@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { supabaseAdmin } from "@/lib/supabaseAdmin";
+import { supabasePublic } from "@/lib/supabasePublic";
 import { cutSlugs } from "@/lib/cutSlug";
 import "@/components/cuts/cuts.css";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 const SITE = "https://shewah.co";
 
@@ -24,12 +24,19 @@ export type Cut = {
 };
 
 async function getCuts(): Promise<Cut[]> {
-  const { data } = await supabaseAdmin
+  const { data, error } = await supabasePublic
     .from("products")
     .select("id, code, name, slug, photo_urls")
     .ilike("category", "cuts")
     .eq("is_active", true)
     .order("name", { ascending: true });
+
+  if (error) {
+    // Never cache an empty cut library: a failed query has to surface, not render
+    // as "the library is being added to" and sit in the cache for an hour.
+    throw new Error(`[cuts] products query failed: ${error.message}`);
+  }
+
   return (data || []) as Cut[];
 }
 
