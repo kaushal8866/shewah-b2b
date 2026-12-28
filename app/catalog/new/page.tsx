@@ -903,6 +903,14 @@ export default function NewProductPage() {
       }
 
       setSaving(false)
+      // The cut library is cached for an hour; refresh it now that the catalog changed.
+      try {
+        await fetch('/api/catalog/revalidate', { method: 'POST' })
+      } catch {
+        // The edit is saved either way. A missed revalidate only means /cuts
+        // catches up on its own hourly refresh.
+      }
+
       router.push('/catalog')
     } else {
       if (!form.code || !form.name) { alert('Product code and name are required'); return }
@@ -1006,6 +1014,14 @@ export default function NewProductPage() {
         } catch (err: any) {
           alert('Product saved, but failed to create stock/ready-to-ship item: ' + err.message)
         }
+      }
+
+      // The cut library is cached for an hour; refresh it now that the catalog changed.
+      try {
+        await fetch('/api/catalog/revalidate', { method: 'POST' })
+      } catch {
+        // The edit is saved either way. A missed revalidate only means /cuts
+        // catches up on its own hourly refresh.
       }
 
       router.push('/catalog')
