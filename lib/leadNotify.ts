@@ -380,7 +380,7 @@ export async function notifySizingHelpRequest(p: SizingHelpPayload): Promise<{
   if (s.emailEnabled && process.env.RESEND_API_KEY && s.emailFrom) {
     try {
       const recipients = Array.from(new Set(
-        [SIZING_HELP_INBOX, ...s.emailTo.split(/[,;\s]+)]
+        [SIZING_HELP_INBOX, ...s.emailTo.split(/[,;\s]+/)]
           .map((x) => x.trim())
           .filter(Boolean),
       ))
