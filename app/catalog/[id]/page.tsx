@@ -648,6 +648,14 @@ export default function CatalogProductEditPage() {
       await syncParentSet(id)
     }
 
+    // The cut library is cached for an hour; refresh it now that the catalog changed.
+    try {
+      await fetch('/api/catalog/revalidate', { method: 'POST' })
+    } catch {
+      // The edit is saved either way. A missed revalidate only means /cuts
+      // catches up on its own hourly refresh.
+    }
+
     router.push('/catalog')
   }
 
