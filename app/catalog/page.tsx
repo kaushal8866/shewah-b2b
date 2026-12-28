@@ -170,6 +170,13 @@ function ProductsTab() {
       }
       return
     }
+    // The cut library is cached for an hour; refresh it now that the catalog changed.
+    try {
+      await fetch('/api/catalog/revalidate', { method: 'POST' })
+    } catch {
+      // The delete is done either way. A missed revalidate only means /cuts
+      // catches up on its own hourly refresh.
+    }
     load()
   }
 
