@@ -1,31 +1,35 @@
 import { MetadataRoute } from 'next'
-import { supabaseAdmin } from '@/lib/supabaseAdmin'
-import { getBlogSettings } from '@/lib/blog/storage'
+import { supabasePublic } from '@/lib/supabasePublic'
+import { getBlogSettingsCached } from '@/lib/blog/storage'
 import { isInternalTestBlogArtifact } from '@/lib/blog/types'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 const STATIC_CONTENT_LAST_MODIFIED = new Date('2026-10-01T00:00:00.000Z')
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://shewah.co'
   const now = new Date().toISOString()
-  const settings = await getBlogSettings().catch(() => ({ is_blog_enabled: true }))
+  const settings = await getBlogSettingsCached().catch(() => ({ is_blog_enabled: true }))
   const isBlogEnabled = settings.is_blog_enabled !== false
 
   // 1. Dynamic published products from catalogue (canonical slug only)
   let productEntries: MetadataRoute.Sitemap = []
   let latestProductDate = STATIC_CONTENT_LAST_MODIFIED
   try {
-    const query: any = supabaseAdmin
+    const query: any = supabasePublic
       .from('products')
       .select('id, code, slug, updated_at, is_active, d2c_status')
       .eq('is_active', true)
 
-    const { data: products } =
+    const { data: products, error: productsError } =
       typeof query?.eq === 'function'
         ? await query.eq('d2c_status', 'published')
         : await query
+
+    if (productsError) {
+      throw new Error(`[sitemap] products query failed: ${productsError.message}`)
+    }
 
     if (Array.isArray(products)) {
       const validProducts = products.filter(
@@ -56,6 +60,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   } catch (err) {
     console.error('[sitemap] Failed to query products:', err)
+    throw err
   }
 
   // 2. Dynamic canonical published blog articles
@@ -63,13 +68,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let latestBlogDate = STATIC_CONTENT_LAST_MODIFIED
   if (isBlogEnabled) {
     try {
-      const { data: articles } = await supabaseAdmin
+      const { data: articles, error: articlesError } = await supabasePublic
         .from('blog_articles')
         .select(
           'slug, title, status, live_revision_id, updated_at, published_at, canonical_url_policy, canonical_url_custom'
         )
         .eq('status', 'published')
         .lte('published_at', now)
+
+      if (articlesError) {
+        throw new Error(`[sitemap] blog_articles query failed: ${articlesError.message}`)
+      }
 
       if (Array.isArray(articles)) {
         const validArticles = articles.filter((a: any) => {
@@ -107,6 +116,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }
     } catch (err) {
       console.error('[sitemap] Failed to query blog articles:', err)
+      throw err
     }
   }
 
