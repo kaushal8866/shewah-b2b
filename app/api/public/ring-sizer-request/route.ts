@@ -178,7 +178,7 @@ export async function POST(req: NextRequest) {
       ok: true,
       reference: referenceCode,
       message:
-        'Thank you. Your request is with our concierge, and we will message you on WhatsApp within one working day to help you get the size right.',
+        'Thank you. Your request is with our concierge, and we will message you on WhatsApp to help you get the size right.',
     })
   } catch (err: any) {
     console.error('[ring-sizer-request] failed:', err?.message || err)
@@ -187,7 +187,7 @@ export async function POST(req: NextRequest) {
       {
         ok: false,
         error:
-          'We could not send your request just now. Please try again in a moment, or email concierge@shewah.co and we will help you directly.',
+          'We could not send your request just now. Please try again in a moment, or email care@shewah.co and we will help you directly.',
       },
       { status: 500 },
     )
