@@ -180,6 +180,15 @@ export default function StoreHeader() {
             >
               Atelier
             </Link>
+
+            <Link
+              href="/learn"
+              className={`hover:text-[#CB9274] transition-colors ${
+                pathname.startsWith('/learn') ? 'text-[#CB9274]' : ''
+              }`}
+            >
+              Learn
+            </Link>
           </nav>
         </div>
 
@@ -492,6 +501,13 @@ export default function StoreHeader() {
                   className="block py-2 text-[#051F34] hover:text-[#CB9274] transition-colors"
                 >
                   The Journal
+                </Link>
+                <Link
+                  href="/learn"
+                  onClick={() => setMobileNavOpen(false)}
+                  className="block py-2 text-[#051F34] hover:text-[#CB9274] transition-colors"
+                >
+                  Learn
                 </Link>
                 <Link
                   href="/ring-size-guide"
