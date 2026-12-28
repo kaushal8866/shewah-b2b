@@ -2,8 +2,8 @@ import React from 'react'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { supabaseAdmin } from '@/lib/supabaseAdmin'
-import { getBlogSettings } from '@/lib/blog/storage'
+import { supabasePublic } from '@/lib/supabasePublic'
+import { getBlogSettingsCached } from '@/lib/blog/storage'
 import StoreHeader from '@/components/d2c/StoreHeader'
 import StoreFooter from '@/components/d2c/StoreFooter'
 import { ArrowRight, BookOpen, Clock, Calendar, Sparkles } from 'lucide-react'
@@ -46,7 +46,7 @@ interface BlogIndexProps {
 }
 
 export default async function BlogIndexPage({ searchParams }: BlogIndexProps) {
-  const settings = await getBlogSettings()
+  const settings = await getBlogSettingsCached()
   if (settings.is_blog_enabled === false) {
     notFound()
   }
@@ -58,7 +58,7 @@ export default async function BlogIndexPage({ searchParams }: BlogIndexProps) {
   const now = new Date().toISOString()
 
   // Base query: strictly published articles with arrival time <= now and live_revision_id
-  let dataQuery = supabaseAdmin
+  let dataQuery = supabasePublic
     .from('blog_articles')
     .select(`
       id,
@@ -83,7 +83,11 @@ export default async function BlogIndexPage({ searchParams }: BlogIndexProps) {
     dataQuery = dataQuery.eq('category', selectedCategory)
   }
 
-  const { data: rawArticles } = await dataQuery
+  const { data: rawArticles, error: articlesError } = await dataQuery
+  if (articlesError) {
+    // A failed query must surface as an error, never as an empty journal page.
+    throw new Error(`[blog] published articles query failed: ${articlesError.message}`)
+  }
   const allValidArticles = (rawArticles || []).filter(
     (art) => !isInternalTestBlogArtifact(art)
   )
