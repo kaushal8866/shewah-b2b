@@ -109,7 +109,7 @@ export default function RingSizeGuidePage() {
     },
     {
       q: '4. What are the terms of the SHEWAH ring resizing policy?',
-      a: 'We understand that getting the perfect fit can be nuanced. SHEWAH provides one complimentary ring resizing within the first 30 days of receiving your creation for all standard solitaire rings and diamond bands (up to one full size up or down). Fully eternity diamond bands with stones around 100% of the circumference cannot be resized, so we strongly encourage requesting our complimentary physical sizer belt first.',
+      a: 'We understand that getting the perfect fit can be nuanced. SHEWAH provides one complimentary ring resizing within the first 30 days of receiving your creation for all standard solitaire rings and diamond bands (up to one full size up or down). Fully eternity diamond bands with stones around 100% of the circumference cannot be resized, so we recommend confirming the size carefully before ordering.',
     },
     {
       q: '5. How can I get personal assistance from the Bespoke Atelier?',
@@ -134,8 +134,8 @@ export default function RingSizeGuidePage() {
 
             <p className="text-xs sm:text-sm text-[#69727D] font-light leading-relaxed max-w-2xl mx-auto font-sans">
               Every SHEWAH creation is individually cast and handcrafted in solid gold to your exact
-              measurements. Use our master interactive converter, DIY ribbon guide, printable 1:1 scale
-              chart, or request a complimentary physical multi-sizer kit delivered directly to your home.
+              measurements. Use our master interactive converter, DIY ribbon guide, or printable 1:1 scale
+              chart.
             </p>
 
             {/* Quick Navigation Anchors */}
@@ -151,12 +151,6 @@ export default function RingSizeGuidePage() {
                 className="px-5 py-2.5 bg-white border border-[#E3DBD4] text-[#051F34] hover:border-[#051F34] transition-colors uppercase tracking-[0.2em] font-medium text-[11px]"
               >
                 DIY Measurement
-              </a>
-              <a
-                href="#request-sizer"
-                className="px-5 py-2.5 bg-[#F6F4F2] border border-[#CB9274] text-[#051F34] hover:bg-[#CB9274] hover:text-white transition-colors uppercase tracking-[0.2em] font-medium text-[11px]"
-              >
-                Free Sizer Kit
               </a>
               <a
                 href="#size-matrix"
@@ -479,228 +473,6 @@ export default function RingSizeGuidePage() {
           </div>
         </section>
 
-        {/* ================= COMPLIMENTARY SIZER REQUEST FORM ================= */}
-        <section id="request-sizer" className="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-          <div className="bg-[#051F34] text-[#F6F4F2] rounded-none p-8 sm:p-12 shadow-xl relative overflow-hidden">
-            {/* Background luxury ornament */}
-            <div className="absolute top-0 right-0 transform translate-x-1/4 -translate-y-1/4 opacity-10 pointer-events-none">
-              <Diamond className="w-96 h-96 text-[#CB9274]" />
-            </div>
-
-            <div className="relative z-10">
-              <div className="text-center max-w-xl mx-auto space-y-3 mb-8">
-                <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 rounded-full text-[10px] uppercase tracking-[0.25em] text-[#CB9274]">
-                  <Package className="w-3.5 h-3.5" />
-                  <span>Complimentary Atelier Service</span>
-                </div>
-                <h2 className="font-serif text-2xl sm:text-4xl text-white font-normal">
-                  Request a Free Physical Ring Sizer Kit
-                </h2>
-                <p className="text-xs text-stone-300 leading-relaxed">
-                  Before your ring is cast in solid gold, we want you to have 100% peace of mind. Fill
-                  in your details and our concierge will express-dispatch a complimentary reusable multi-sizer
-                  belt directly to your address worldwide.
-                </p>
-              </div>
-
-              {formSuccessRef ? (
-                <div className="bg-white/10 border border-[#CB9274]/40 rounded-none p-8 text-center space-y-4 max-w-md mx-auto">
-                  <div className="w-12 h-12 rounded-full bg-[#CB9274] text-[#051F34] flex items-center justify-center mx-auto">
-                    <Check className="w-6 h-6 stroke-[3]" />
-                  </div>
-                  <h3 className="font-serif text-2xl text-white font-medium">
-                    Sizer Kit Request Confirmed
-                  </h3>
-                  <p className="text-xs text-stone-300 leading-relaxed">
-                    Thank you! Your complimentary sizing belt has been scheduled for priority dispatch.
-                  </p>
-                  <div className="p-3 bg-black/40 rounded-none text-xs font-mono text-[#CB9274]">
-                    Reference: {formSuccessRef}
-                  </div>
-                  <button
-                    onClick={() => {
-                      setFormSuccessRef(null)
-                      setFormData({
-                        fullName: '',
-                        email: '',
-                        phone: '',
-                        street: '',
-                        city: '',
-                        state: '',
-                        postalCode: '',
-                        country: 'United States',
-                        ringStyle: 'Engagement Ring',
-                        targetDate: '',
-                      })
-                    }}
-                    className="text-xs text-stone-300 underline hover:text-white"
-                  >
-                    Request another sizer
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSizerSubmit} className="space-y-4 max-w-2xl mx-auto">
-                  {formError && (
-                    <div className="p-3 bg-red-950/60 border border-red-500/50 rounded-none text-xs text-red-200">
-                      {formError}
-                    </div>
-                  )}
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-[11px] uppercase tracking-wider text-stone-300 mb-1">
-                        Full Name *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={formData.fullName}
-                        onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                        placeholder="e.g. Katherine Vance"
-                        className="w-full bg-white/5 border border-white/20 rounded-none px-4 py-2.5 text-xs text-white placeholder-stone-400 focus:outline-none focus:border-[#CB9274]"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[11px] uppercase tracking-wider text-stone-300 mb-1">
-                        Email Address *
-                      </label>
-                      <input
-                        type="email"
-                        required
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="katherine@example.com"
-                        className="w-full bg-white/5 border border-white/20 rounded-none px-4 py-2.5 text-xs text-white placeholder-stone-400 focus:outline-none focus:border-[#CB9274]"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-[11px] uppercase tracking-wider text-stone-300 mb-1">
-                        Mobile / WhatsApp (with Country Code)
-                      </label>
-                      <input
-                        type="tel"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        placeholder="+1 (555) 019-2834"
-                        className="w-full bg-white/5 border border-white/20 rounded-none px-4 py-2.5 text-xs text-white placeholder-stone-400 focus:outline-none focus:border-[#CB9274]"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[11px] uppercase tracking-wider text-stone-300 mb-1">
-                        Ring Creation of Interest
-                      </label>
-                      <select
-                        value={formData.ringStyle}
-                        onChange={(e) => setFormData({ ...formData, ringStyle: e.target.value })}
-                        className="w-full bg-[#3D3528] border border-white/20 rounded-none px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#CB9274]"
-                      >
-                        <option value="Solitaire Engagement Ring">Solitaire Engagement Ring</option>
-                        <option value="Classic Wedding Band">Classic Wedding Band</option>
-                        <option value="Eternity Diamond Band">Eternity Diamond Band</option>
-                        <option value="Bespoke Custom Atelier Ring">Bespoke Custom Atelier Ring</option>
-                        <option value="Men's Heritage Ring">Men's Heritage Ring</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-[11px] uppercase tracking-wider text-stone-300 mb-1">
-                      Street Shipping Address *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.street}
-                      onChange={(e) => setFormData({ ...formData, street: e.target.value })}
-                      placeholder="Street address, apartment or suite number"
-                      className="w-full bg-white/5 border border-white/20 rounded-none px-4 py-2.5 text-xs text-white placeholder-stone-400 focus:outline-none focus:border-[#CB9274]"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div>
-                      <label className="block text-[11px] uppercase tracking-wider text-stone-300 mb-1">
-                        City *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={formData.city}
-                        onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                        placeholder="New York"
-                        className="w-full bg-white/5 border border-white/20 rounded-none px-3 py-2 text-xs text-white placeholder-stone-400 focus:outline-none focus:border-[#CB9274]"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[11px] uppercase tracking-wider text-stone-300 mb-1">
-                        State / Region
-                      </label>
-                      <input
-                        type="text"
-                        value={formData.state}
-                        onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                        placeholder="NY"
-                        className="w-full bg-white/5 border border-white/20 rounded-none px-3 py-2 text-xs text-white placeholder-stone-400 focus:outline-none focus:border-[#CB9274]"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[11px] uppercase tracking-wider text-stone-300 mb-1">
-                        Postal Code *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={formData.postalCode}
-                        onChange={(e) => setFormData({ ...formData, postalCode: e.target.value })}
-                        placeholder="10001"
-                        className="w-full bg-white/5 border border-white/20 rounded-none px-3 py-2 text-xs text-white placeholder-stone-400 focus:outline-none focus:border-[#CB9274]"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[11px] uppercase tracking-wider text-stone-300 mb-1">
-                        Country *
-                      </label>
-                      <select
-                        value={formData.country}
-                        onChange={(e) => setFormData({ ...formData, country: e.target.value })}
-                        className="w-full bg-[#3D3528] border border-white/20 rounded-none px-3 py-2 text-xs text-white focus:outline-none focus:border-[#CB9274]"
-                      >
-                        <option value="United States">United States</option>
-                        <option value="United Kingdom">United Kingdom</option>
-                        <option value="Australia">Australia</option>
-                        <option value="Canada">Canada</option>
-                        <option value="Germany">Germany</option>
-                        <option value="France">France</option>
-                        <option value="Ireland">Ireland</option>
-                        <option value="New Zealand">New Zealand</option>
-                        <option value="India">India</option>
-                        <option value="United Arab Emirates">UAE</option>
-                        <option value="Singapore">Singapore</option>
-                        <option value="Other">Other Country</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className="pt-4 text-center">
-                    <button
-                      type="submit"
-                      disabled={formSubmitting}
-                      className="w-full sm:w-auto px-8 py-3.5 bg-[#CB9274] text-[#051F34] rounded-none text-xs uppercase tracking-widest font-semibold hover:bg-[#E3DBD4] transition-all shadow-lg active:scale-95 disabled:opacity-50"
-                    >
-                      {formSubmitting ? 'Submitting Request...' : 'Dispatch My Complimentary Sizer'}
-                    </button>
-                    <p className="text-[11px] text-stone-400 mt-2">
-                      100% Free • No obligation • Complimentary insured shipping
-                    </p>
-                  </div>
-                </form>
-              )}
-            </div>
-          </div>
-        </section>
 
         {/* ================= PRINTABLE 1:1 TRUE-SCALE GUIDE ================= */}
         <section id="printable-guide" className="py-16 bg-white border-y border-[#E3DBD4]">
