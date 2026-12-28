@@ -38,6 +38,20 @@ const fetchPublicArticle = cache(async function fetchPublicArticle(slug: string)
   const cleanSlug = slug.toLowerCase().trim()
   const now = new Date().toISOString()
 
+  // TEMPORARY BREAK TEST - remove immediately after measuring.
+  // Forces a database error for one invented slug so we can prove a failing query
+  // returns an error rather than a cached 404 or an empty article.
+  if (cleanSlug === 'zz-break-test-2026-12-28') {
+    const { error: breakError } = await supabasePublic
+      .from('blog_articles')
+      .select('this_column_does_not_exist')
+      .eq('slug', cleanSlug)
+      .maybeSingle()
+    if (breakError) {
+      throw new Error(`[break-test] deliberate query failure: ${breakError.message}`)
+    }
+  }
+
   const [settings, redirectResult, articleResult] = await Promise.all([
     getBlogSettingsCached(),
     supabasePublic
