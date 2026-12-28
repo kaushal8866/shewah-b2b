@@ -62,6 +62,19 @@ async function resolve(rawKey: string): Promise<{ cut: Cut | null; href: string 
   return { cut, href: cut ? slugs.get(cut.id) || null : null };
 }
 
+export async function generateStaticParams() {
+  // Pre-render every cut at build time. The cut pages are the most-crawled URLs on the
+  // site (143 and rising) and their tree reads nothing per-request, so there is no reason
+  // for them to render on demand. Unknown keys still resolve at request time because
+  // dynamicParams stays true, so old codes and raw ids keep working.
+  const cuts = await getCuts();
+  const slugs = cutSlugs(cuts);
+  return cuts
+    .map((c) => slugs.get(c.id) || c.slug || c.code || c.id)
+    .filter((slug): slug is string => Boolean(slug))
+    .map((slug) => ({ slug }));
+}
+
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const { cut, href } = await resolve(decodeURIComponent(params.slug));
   if (!cut) return { title: "Cut not found | Shewah" };
