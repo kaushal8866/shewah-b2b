@@ -85,22 +85,6 @@ function ratioText(ratio: number): string {
   return `${ratio.toFixed(2)} : 1`;
 }
 
-function ordinal(n: number): string {
-  const rest = n % 100;
-  if (rest >= 11 && rest <= 13) return `${n}th`;
-  const last = n % 10;
-  if (last === 1) return `${n}st`;
-  if (last === 2) return `${n}nd`;
-  if (last === 3) return `${n}rd`;
-  return `${n}th`;
-}
-
-/** Where this cut sits when the library is ordered by proportion. */
-function rankOf(row: Measured): { position: number; total: number } {
-  const sorted = [...MEASURED_ROWS].sort((a, b) => a.r - b.r || a.n.localeCompare(b.n));
-  return { position: sorted.findIndex((x) => x.s === row.s) + 1, total: sorted.length };
-}
-
 /** The description carries the proportion line; keep whatever else it says. */
 function noteBeyondRatio(description: string | null): string {
   return (description || "")
@@ -173,20 +157,23 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const { cut, href } = await resolve(decodeURIComponent(params.slug));
+  const { cut, href, cuts, slugs } = await resolve(decodeURIComponent(params.slug));
   if (!cut) return { title: "Cut not found | Shewah" };
   const url = `${SITE}/cuts/${href || cut.id}`;
   const measured = measureFor(cut.slug, formerSlugs(cut), cut.name);
   const code = cut.code ? ` (${cut.code})` : "";
+  const near = measured ? nearest(cuts, slugs, cut, measured.r) : [];
 
-  // Each cut describes itself: its own proportion, and where that proportion
-  // sits in the library. No shared sentence with the name swapped in.
+  // Each cut describes itself from its own numbers: its proportion both ways,
+  // and the cuts closest to it. No shared sentence with the name swapped in,
+  // and no ordinal - many cuts share a ratio, so a rank would be a tie-break
+  // dressed up as a fact.
   const description = measured
-    ? `${cut.name}${code}: a proportion of ${ratioText(measured.r)}, so ${measured.r.toFixed(
+    ? `${cut.name}${code}: ${measured.r.toFixed(2)} long for every 1 wide, ${(1 / measured.r).toFixed(
         2,
-      )} long for every 1 wide. ${ordinal(rankOf(measured).position)} of ${
-        rankOf(measured).total
-      } cuts in the Shewah library by proportion.`
+      )} wide for every 1 long.${
+        near.length ? ` Nearest proportions in the library: ${near.map((n) => n.cut.name).join(", ")}.` : ""
+      }`
     : `${cut.name}${code}, from the Shewah cut library. Ask about this cut on WhatsApp.`;
 
   return {
