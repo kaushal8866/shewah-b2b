@@ -7,7 +7,7 @@ import {
   Diamond, ChevronDown, MessageCircle, ShieldCheck, ArrowRight, Menu, X,
 } from 'lucide-react'
 import {
-  BRAND, HERO, STATS, VALUE_PROPS, HOW_IT_WORKS, FAQ, TESTIMONIALS,
+  BRAND, HERO, STATS, TRADE_ESSENTIALS, VALUE_PROPS, HOW_IT_WORKS, FAQ, TESTIMONIALS,
   FOUNDER, PARTNER_LOGOS, PARTNER_BAND,
   NAV, FORM_PANEL, SECTIONS, FINAL_CTA, FOOTER, MOBILE_BAR,
   WHATSAPP_INTRO_MESSAGE,
@@ -297,6 +297,18 @@ export default function LandingPage({ whatsappE164 }: { whatsappE164?: string })
             </div>
 
             <p className="mt-5 md:mt-6 text-sm text-slate-500">{HERO.trustLine}</p>
+
+            {/* The three questions a trade buyer asks first, answered before the form. */}
+            <dl className="mt-8 md:mt-10 space-y-4 border-t border-slate-200 pt-6 md:pt-8">
+              {TRADE_ESSENTIALS.items.map((item) => (
+                <div key={item.label} className="grid grid-cols-[88px_1fr] sm:grid-cols-[104px_1fr] gap-3 sm:gap-4">
+                  <dt className="text-[11px] uppercase tracking-[0.14em] font-semibold text-stone-800 pt-0.5">
+                    {item.label}
+                  </dt>
+                  <dd className="text-sm sm:text-base text-slate-600 leading-relaxed">{item.body}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
           {/* Lead form (preserves existing LeadForm behaviour) */}
