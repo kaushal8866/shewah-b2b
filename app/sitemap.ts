@@ -83,20 +83,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (Array.isArray(cutRows)) {
       const rows = cutRows.filter((c: any) => c && c.is_active !== false)
       const slugs = cutSlugs(rows as any)
-      cutEntries = rows
-        .map((c: any) => {
-          const slug = slugs.get(c.id)
-          if (!slug) return null
-          const modDate = c.updated_at ? new Date(c.updated_at) : STATIC_CONTENT_LAST_MODIFIED
-          if (modDate > latestCutDate) latestCutDate = modDate
-          return {
-            url: `${baseUrl}/cuts/${slug}`,
-            lastModified: modDate,
-            changeFrequency: 'monthly' as const,
-            priority: 0.5,
-          }
+      for (const c of rows) {
+        const slug = slugs.get(c.id)
+        if (!slug) continue
+        const modDate = c.updated_at ? new Date(c.updated_at) : STATIC_CONTENT_LAST_MODIFIED
+        if (modDate > latestCutDate) latestCutDate = modDate
+        cutEntries.push({
+          url: `${baseUrl}/cuts/${slug}`,
+          lastModified: modDate,
+          changeFrequency: 'monthly',
+          priority: 0.5,
         })
-        .filter((entry): entry is MetadataRoute.Sitemap[number] => Boolean(entry))
+      }
     }
   } catch (err) {
     console.error('[sitemap] Failed to query cuts:', err)
