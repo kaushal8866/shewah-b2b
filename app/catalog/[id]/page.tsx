@@ -660,7 +660,13 @@ export default function CatalogProductEditPage() {
 
     // The cut library is cached for an hour; refresh it now that the catalog changed.
     try {
-      await fetch('/api/catalog/revalidate', { method: 'POST' })
+      await fetch('/api/catalog/revalidate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        // The id lets the route regenerate a renamed cut's slug and keep the
+        // old one redirecting. Other catalog saves simply ignore it.
+        body: JSON.stringify({ productId: id }),
+      })
     } catch {
       // The edit is saved either way. A missed revalidate only means /cuts
       // catches up on its own hourly refresh.
