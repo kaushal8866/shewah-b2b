@@ -29,10 +29,16 @@ export async function GET() {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
   }
 
+  // The cut library is a set of shapes with no price, and a price list is the
+  // one place they do not belong: 143 rows at zero next to real pieces reads as
+  // free stock. Filtered here rather than by flipping each record, so it cannot
+  // drift if a cut is edited. Null categories stay in, since not ilike alone
+  // would drop them.
   const { data, error } = await supabaseAdmin
     .from('products')
     .select(LIST_COLS)
     .eq('is_active', true)
+    .or('category.is.null,category.not.ilike.cuts')
     .order('code')
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
