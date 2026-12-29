@@ -361,7 +361,7 @@ export default function LeadForm({
       )}
 
       <p className="text-[11px] text-stone-500 text-center">
-        By submitting you agree to receive a WhatsApp / call from a Shewah partner manager. We don&rsquo;t share your details with anyone outside Shewah.
+        By submitting you agree to be contacted by a Shewah partner manager on the number or email you gave. We don&rsquo;t share your details with anyone outside Shewah.
       </p>
     </form>
   )
