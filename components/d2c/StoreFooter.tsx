@@ -52,7 +52,7 @@ export default function StoreFooter() {
               <span className="tracking-wide">Made to Order • Certified Diamonds</span>
             </div>
             <div className="pt-2 text-[11px] text-stone-400 space-y-0.5 font-light leading-relaxed">
-              <p>Atelier Shewah • Surat Diamond Bourse / Katargam, Surat, Gujarat 395004, India</p>
+              <p>Atelier Shewah • Second Floor, Harikrishna Kato, Sadhna Society Rd, Mini Bazar, Laxman Nagar, Varachha, Surat, Gujarat 395006, India</p>
               <p>Client Care: <a href="mailto:care@shewah.co" className="hover:text-white underline">care@shewah.co</a> • <a href="https://wa.me/919662266360" target="_blank" rel="noopener noreferrer" className="hover:text-white underline">+91 96622 66360</a></p>
             </div>
           </div>
