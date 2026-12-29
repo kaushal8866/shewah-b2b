@@ -71,10 +71,10 @@ export default function ContactPage() {
             </div>
             <div className="pt-2">
               <a
-                href="mailto:concierge@shewah.co"
+                href="mailto:care@shewah.co"
                 className="inline-block text-[11px] uppercase tracking-[0.16em] font-semibold text-[#051F34] hover:text-[#CB9274] underline transition-colors"
               >
-                concierge@shewah.co →
+                care@shewah.co →
               </a>
             </div>
           </div>
