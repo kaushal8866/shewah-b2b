@@ -15,7 +15,7 @@ export const HERO = {
   headline: 'Stock the diamond pieces your customers ask for — without the import drama.',
   subhead:
     'Shewah is the back-office your store doesn\'t have. Live catalog, transparent gold + labour costs, real-time order tracking on WhatsApp, and a Ready-to-Ship marketplace when you need a piece tomorrow.',
-  primaryCta: 'Become a Shewah partner',
+  primaryCta: 'Request trade access',
   secondaryCta: 'See how it works',
   trustLine: 'No joining fee · No exclusivity · WhatsApp-first onboarding',
 }
@@ -253,7 +253,7 @@ export const FOOTER = {
 }
 
 export const MOBILE_BAR = {
-  primaryCta: 'Become a partner',
+  primaryCta: 'Request trade access',
   whatsappAria: 'Chat on WhatsApp',
 }
 
