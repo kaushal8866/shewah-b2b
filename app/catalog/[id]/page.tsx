@@ -74,6 +74,10 @@ export default function CatalogProductEditPage() {
   const [refColor, setRefColor] = useState<string>('yellow')
   const [categories, setCategories] = useState<any[]>([])
   const [attributes, setAttributes] = useState<Record<string, any>>({})
+  // The name, slug and slug history this record had when it was opened. A cut's
+  // address follows its name, so the save has to tell the revalidate route what
+  // the address was before the edit — after the save that value is gone.
+  const [slugSource, setSlugSource] = useState<{ name: string; slug: string; formerSlugs: string[] }>({ name: '', slug: '', formerSlugs: [] })
   const [validationErrors, setValidationErrors] = useState<string[]>([])
   const [floorMarkupPercent, setFloorMarkupPercent] = useState('10')
   const [savedFloorPricePaise, setSavedFloorPricePaise] = useState<number | null>(null)
@@ -197,6 +201,13 @@ export default function CatalogProductEditPage() {
           models_available: data.models_available || ['wholesale', 'design_make'],
         })
         setAttributes(data.attributes || {})
+        setSlugSource({
+          name: data.name || '',
+          slug: data.slug || '',
+          formerSlugs: Array.isArray(data.attributes?.former_slugs)
+            ? data.attributes.former_slugs.filter((s: unknown): s is string => typeof s === 'string')
+            : [],
+        })
         setLegacy({
           gross_weight: data.gross_weight != null ? Number(data.gross_weight) : null,
           making_charges: data.making_charges != null ? Number(data.making_charges) : null,
@@ -664,8 +675,15 @@ export default function CatalogProductEditPage() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         // The id lets the route regenerate a renamed cut's slug and keep the
-        // old one redirecting. Other catalog saves simply ignore it.
-        body: JSON.stringify({ productId: id }),
+        // old one redirecting. Other catalog saves simply ignore it. The loaded
+        // name, slug and history are what the old address is rebuilt from,
+        // because the new name is already saved by the time this runs.
+        body: JSON.stringify({
+          productId: id,
+          previousName: slugSource.name,
+          previousSlug: slugSource.slug,
+          formerSlugs: slugSource.formerSlugs,
+        }),
       })
     } catch {
       // The edit is saved either way. A missed revalidate only means /cuts
