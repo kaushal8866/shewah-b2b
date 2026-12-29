@@ -71,10 +71,16 @@ export default function LeadForm({
   compact = false,
   multiStep = false,
   whatsappE164,
+  thankYouPath = '/consultation/thank-you',
 }: {
   compact?: boolean
   multiStep?: boolean
   whatsappE164?: string
+  /** Where to send the visitor after a successful submit. The trade enquiry
+   *  points at /business/thank-you so a jeweller is not shown the bespoke
+   *  commission confirmation, and so a trade signup stops firing the bespoke
+   *  Lead event that /consultation/thank-you raises on load. */
+  thankYouPath?: string
 }) {
   const wa = (whatsappE164 || BRAND.whatsappE164).replace(/\D/g, '')
   const [f, setF] = useState<FormState>(empty)
@@ -157,9 +163,10 @@ export default function LeadForm({
         // thank-you page reuses it so the browser and server events
         // deduplicate instead of counting one signup as two.
         const eid = typeof j?.event_id === 'string' ? j.event_id : null
-        window.location.href = eid
-          ? `/consultation/thank-you?eid=${encodeURIComponent(eid)}`
-          : '/consultation/thank-you'
+        const bespokeThankYou = thankYouPath === '/consultation/thank-you'
+        window.location.href = bespokeThankYou && eid
+          ? `${thankYouPath}?eid=${encodeURIComponent(eid)}`
+          : thankYouPath
       }
     } catch (err: any) {
       setError(err?.message || 'Network error. Please try again.')
