@@ -101,7 +101,7 @@ export default function RetailerCatalog() {
                   </>
                 ) : (
                   <p className="text-sm font-semibold text-stone-800 mt-1">
-                    ₹{(p.trade_price || 0).toLocaleString('en-IN')}
+                    {p.trade_price ? `₹${Number(p.trade_price).toLocaleString('en-IN')}` : '—'}
                   </p>
                 )}
                 {p.category && (
