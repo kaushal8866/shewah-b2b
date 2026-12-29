@@ -101,7 +101,7 @@ export default function LeadForm({
       return 'Please add a phone number or an email address so we can reach you.'
     }
     if (f.whatsapp.trim() && !validPhone(f.whatsapp)) {
-      return 'Please enter the number with its country code, for example +44 20 7946 0958.'
+      return 'Please enter the number with its country code, for example +91 98765 43210.'
     }
     if (f.email.trim() && !validEmail(f.email)) {
       return 'That email address doesn\u2019t look right.'
@@ -256,7 +256,7 @@ export default function LeadForm({
           className={inputCls}
           value={f.whatsapp}
           onChange={e => set('whatsapp', e.target.value)}
-          placeholder="+91 96622 66360 or +44 20 7946 0958"
+          placeholder="e.g. +91 98765 43210"
         />
       </div>
       <div>
