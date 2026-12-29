@@ -100,11 +100,29 @@ export async function POST(req: Request) {
   if (type === 'catalog') {
     const { data: p, error: pe } = await supabaseAdmin
       .from('products')
-      .select('id, trade_price, delivery_days, gold_karat, gold_weight_g, gold_weight_22k, gold_weight_18k, gold_weight_14k, gold_weight_10k, gold_weight_9k, karat_pricing, making_charges, diamond_cost, is_active')
+      .select('id, category, trade_price, delivery_days, gold_karat, gold_weight_g, gold_weight_22k, gold_weight_18k, gold_weight_14k, gold_weight_10k, gold_weight_9k, karat_pricing, making_charges, diamond_cost, is_active')
       .eq('id', body.product_id)
       .maybeSingle()
     if (pe) return NextResponse.json({ error: pe.message }, { status: 500 })
     if (!p || !p.is_active) return NextResponse.json({ error: 'Product not available' }, { status: 400 })
+
+    // A shape with no price is not an order. The catalog hides the button, but a
+    // posted request must be refused too, or an order can be created at zero and
+    // then cannot be fulfilled.
+    if (String(p.category || '').trim().toLowerCase() === 'cuts') {
+      return NextResponse.json(
+        { error: 'This is a cut reference, not an orderable piece. Ask us about this shape instead.' },
+        { status: 400 },
+      )
+    }
+    const hasPricedKarat = Object.values((p.karat_pricing || {}) as Record<string, any>)
+      .some((row) => Number(row?.trade) > 0)
+    if (!hasPricedKarat && !(Number(p.trade_price) > 0)) {
+      return NextResponse.json(
+        { error: 'This piece has no price yet, so it cannot be ordered. Ask us for a quote.' },
+        { status: 400 },
+      )
+    }
     productRow = p
   }
 
