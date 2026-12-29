@@ -517,7 +517,7 @@ export default function BespokeLandingPage() {
                 Haute Joaillerie Atelier
               </span>
               <p className="font-jakarta text-xs text-[#F7F3EA]/70 leading-relaxed pt-1">
-                Atelier Shewah · Surat Diamond Bourse / Katargam, Surat, Gujarat 395004, India
+                Atelier Shewah · Second Floor, Harikrishna Kato, Sadhna Society Rd, Mini Bazar, Laxman Nagar, Varachha, Surat, Gujarat 395006, India
               </p>
             </div>
 
