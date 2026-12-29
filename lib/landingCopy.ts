@@ -70,7 +70,7 @@ export const HOW_IT_WORKS = [
   {
     step: '01',
     title: 'Tell us about your store',
-    body: 'Share your basics on the form below. Your assigned partner manager will WhatsApp you within one business day.',
+    body: 'Share your basics on the form below. A partner manager reviews them and gets back to you.',
   },
   {
     step: '02',
@@ -214,7 +214,7 @@ export const NAV = {
 
 export const FORM_PANEL = {
   title: 'Get trade access',
-  subtitle: 'A partner manager will WhatsApp you within one business day.',
+  subtitle: 'A partner manager reviews your request and gets back to you.',
 }
 
 export const SECTIONS = {
@@ -239,7 +239,7 @@ export const SECTIONS = {
 
 export const FINAL_CTA = {
   heading: `Ready to add the ${BRAND.name} catalog to your store?`,
-  body: 'Tell us a bit about your store — we\'ll WhatsApp you within one business day.',
+  body: 'Tell us a bit about your store and a partner manager will get back to you.',
 }
 
 export const FOOTER = {
@@ -308,13 +308,35 @@ export const TRADE_ANSWERS: TradeAnswer[] = [
   },
   {
     q: 'How do I see prices?',
-    a: 'Trade prices are quoted per job, not published. Send the design, SKU or reference photo on WhatsApp and Shewah replies with a quote that breaks out the gold cost, the labour, the diamond cost and the margin, so a jeweller can compare it against another supplier line by line.',
+    a: 'Trade prices are shown in the Trade Portal once your access is approved. For a piece that is not in the catalogue, send the design, SKU or reference photo on WhatsApp and Shewah replies with a quote that breaks out the gold cost, the labour, the diamond cost and the margin, so a jeweller can compare it against another supplier line by line.',
   },
   {
     q: 'How do I open a trade account?',
-    a: 'Submit the trade access form on this page with your store name, city and a contact number, or message Shewah on WhatsApp at +91 96622 66360. A partner manager replies within one business day.',
+    a: 'Submit the trade access form on this page with your store name, city and a contact number, or message Shewah on WhatsApp at +91 96622 66360. A partner manager reviews the request and gets back to you.',
   },
 ]
+
+/**
+ * The three things a trade buyer asks first, answered above the enquiry form.
+ * Deliberately no figures, no timeframe and no hint of self-serve signup: the
+ * account is created by a partner manager after the request is reviewed.
+ */
+export const TRADE_ESSENTIALS = {
+  items: [
+    {
+      label: 'Prices',
+      body: 'Trade prices are shown in the Trade Portal once your access is approved. Send a design, SKU or photo and we quote that piece in writing.',
+    },
+    {
+      label: 'Ordering',
+      body: 'Request access with the form, a partner manager reviews it and sets up your account, then you order in the portal by picking the piece, the gold karat and the quantity.',
+    },
+    {
+      label: 'Diamonds',
+      body: 'Lab-grown and made to order, so you order the shape and size you need rather than what happens to be held. Natural stones on request.',
+    },
+  ],
+}
 
 export const TRADE_ANSWERS_SECTION = {
   eyebrow: 'Trade questions',
