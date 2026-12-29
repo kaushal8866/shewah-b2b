@@ -534,8 +534,8 @@ export default function BespokeLandingPage() {
               </p>
               <p className="font-jakarta text-xs text-[#F7F3EA]/80 flex items-center gap-2">
                 <span>✉</span>
-                <a href="mailto:concierge@shewah.co" className="underline hover:text-white">
-                  concierge@shewah.co
+                <a href="mailto:care@shewah.co" className="underline hover:text-white">
+                  care@shewah.co
                 </a>
               </p>
               <p className="font-jakarta text-xs text-[#F7F3EA]/60 font-light">
