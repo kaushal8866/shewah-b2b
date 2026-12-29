@@ -85,8 +85,9 @@ export default function ContactPage() {
               <MapPin className="w-6 h-6 text-[#CB9274] mx-auto stroke-[1.5]" />
               <h2 className="font-serif text-base text-[#051F34] font-normal">Atelier & Studio</h2>
               <p className="text-xs text-[#69727D] font-light">
-                Surat Diamond Bourse / Katargam,<br />
-                Surat, Gujarat 395004, India
+                Second Floor, Harikrishna Kato,<br />
+                Sadhna Society Rd, Mini Bazar, Laxman Nagar,<br />
+                Varachha, Surat, Gujarat 395006, India
               </p>
             </div>
             <div className="pt-2">
