@@ -93,7 +93,7 @@ export default function PrivacyPolicyPage() {
               6. Your Statutory Rights
             </h2>
             <p>
-              Depending on your jurisdiction (including the EU GDPR, UK GDPR, and India Digital Personal Data Protection Act), you have the right to request access to, rectification of, or erasure of your personal data, or to restrict its processing. To exercise these rights, please contact our Data Protection Liaison at <a href="mailto:concierge@shewah.co" className="text-[#051F34] underline font-medium hover:text-[#CB9274]">concierge@shewah.co</a>.
+              Depending on your jurisdiction (including the EU GDPR, UK GDPR, and India Digital Personal Data Protection Act), you have the right to request access to, rectification of, or erasure of your personal data, or to restrict its processing. To exercise these rights, please contact our Data Protection Liaison at <a href="mailto:care@shewah.co" className="text-[#051F34] underline font-medium hover:text-[#CB9274]">care@shewah.co</a>.
             </p>
           </div>
 
@@ -107,7 +107,7 @@ export default function PrivacyPolicyPage() {
             <div className="p-4 bg-white border border-[#E3DBD4] mt-2 space-y-1 text-xs">
               <p><strong>Shewah High Jewellery Atelier</strong></p>
               <p>Surat Diamond Bourse / Katargam, Surat, Gujarat 395004, India</p>
-              <p>Client Concierge: <a href="mailto:concierge@shewah.co" className="underline">concierge@shewah.co</a> | WhatsApp: +91 96622 66360</p>
+              <p>Client Concierge: <a href="mailto:care@shewah.co" className="underline">care@shewah.co</a> | WhatsApp: +91 96622 66360</p>
             </div>
           </div>
         </div>
