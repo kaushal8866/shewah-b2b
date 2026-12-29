@@ -33,7 +33,7 @@ export default function PartnerSignupPage() {
         <p className="text-xs uppercase tracking-[0.18em] text-stone-800 font-semibold mb-3">{HERO.eyebrow}</p>
         <h1 className="text-3xl md:text-4xl font-serif leading-tight">Apply to become a Shewah partner.</h1>
         <p className="mt-3 text-stone-600">
-          Tell us a bit about your store. Your assigned partner manager will reach out on WhatsApp within one business day.
+          Tell us a bit about your store. Your assigned partner manager will get back to you.
         </p>
         <div className="mt-8 bg-white rounded-2xl border border-stone-100 p-6 md:p-7 shadow-sm">
           <LeadForm multiStep />
