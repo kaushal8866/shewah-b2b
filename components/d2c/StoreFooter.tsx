@@ -2,12 +2,10 @@
 
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { Diamond, ShieldCheck, Mail, ArrowRight, Check } from 'lucide-react'
+import { ShieldCheck } from 'lucide-react'
 import { DEFAULT_NON_EMPTY_CATEGORIES } from '@/lib/categories'
 
 export default function StoreFooter() {
-  const [email, setEmail] = useState('')
-  const [subscribed, setSubscribed] = useState(false)
   const [collections, setCollections] = useState(DEFAULT_NON_EMPTY_CATEGORIES)
 
   useEffect(() => {
@@ -31,17 +29,10 @@ export default function StoreFooter() {
     return () => { cancelled = true }
   }, [])
 
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (email.trim()) {
-      setSubscribed(true)
-    }
-  }
-
   return (
     <footer className="bg-[#051F34] text-[#F6F4F2] border-t border-[#E3DBD4]/20 pt-20 pb-14">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 pb-16 border-b border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-16 border-b border-white/10">
           {/* Col 1: Brand & Atelier */}
           <div className="lg:col-span-2 space-y-4">
             <Link href="/" className="inline-block">
@@ -136,41 +127,6 @@ export default function StoreFooter() {
             </ul>
           </div>
 
-          {/* Col 4: Newsletter / Private Client Register */}
-          <div className="space-y-4">
-            <h4 className="font-sans text-[11px] uppercase tracking-[0.16em] font-semibold text-[#CB9274]">
-              Private Journal
-            </h4>
-            <p className="text-xs text-stone-300 leading-relaxed">
-              Receive private invitations to new suite releases and private atelier events.
-            </p>
-
-            {subscribed ? (
-              <div className="p-3 bg-white/5 border border-[#CB9274]/40 text-xs text-[#CB9274] flex items-center gap-2">
-                <Check className="w-4 h-4" />
-                <span>Thank you. You are registered.</span>
-              </div>
-            ) : (
-              <form onSubmit={handleSubscribe} className="space-y-2">
-                <div className="relative">
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter your email address"
-                    className="w-full bg-white/10 border border-white/20 px-3.5 py-2.5 text-xs text-white placeholder-stone-400 focus:outline-none focus:border-[#CB9274] transition-colors rounded-none"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="w-full bg-white text-[#051F34] hover:bg-[#CB9274] hover:text-white px-4 py-2.5 text-[11px] uppercase tracking-[0.16em] font-semibold transition-colors rounded-none"
-                >
-                  SUBSCRIBE
-                </button>
-              </form>
-            )}
-          </div>
         </div>
 
         {/* Bottom Bar: Copyright & Discrete Trade Access */}
