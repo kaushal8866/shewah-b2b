@@ -577,9 +577,15 @@ export default function RetailerProductDetail() {
               <ShoppingBag className="w-4 h-4" />
               {submitting ? 'Placing order...' : 'Place order'}
             </button>
-            <p className="text-[11px] text-stone-400 text-center mt-2">
-              Final pricing and gold rate are confirmed by Shewah after the order is received.
-            </p>
+            {!selectedRow ? (
+              <p className="text-[11px] text-stone-500 text-center mt-2">
+                This piece has no trade price yet, so it cannot be ordered here. Ask us for a quote and we will price it.
+              </p>
+            ) : (
+              <p className="text-[11px] text-stone-400 text-center mt-2">
+                Final pricing and gold rate are confirmed by Shewah after the order is received.
+              </p>
+            )}
           </div>
         </div>
       </div>
