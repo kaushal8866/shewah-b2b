@@ -115,7 +115,11 @@ export async function POST(req: NextRequest) {
       { status: 400 },
     )
   }
-  const phone = phoneRaw || whatsapp || null
+  // `phone` is NOT NULL in this table (a probe insert proved it), so an
+  // email-only lead stores an empty string rather than null. Nothing reads it
+  // as a number when it is empty: the notification payload and the CAPI event
+  // both treat '' as absent.
+  const phone = phoneRaw || whatsapp || ''
 
   if (monthly_volume && !ALLOWED_VOLUMES.has(monthly_volume)) {
     return NextResponse.json({ ok: false, error: 'Invalid volume choice.' }, { status: 400 })
