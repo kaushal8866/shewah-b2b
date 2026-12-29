@@ -309,6 +309,20 @@ export default function LandingPage({ whatsappE164 }: { whatsappE164?: string })
                 </div>
               ))}
             </dl>
+
+            {/* The cut library, linked from the diamonds answer. It is shapes and
+                proportions rather than product, so the line says so before anyone
+                clicks, and it stays in the trade lane: /cuts is trade-only content
+                and the consumer shop and the nav do not link to it. */}
+            <p className="mt-5 md:mt-6 text-sm sm:text-base text-slate-600 leading-relaxed">
+              <Link
+                href="/cuts"
+                className="font-medium text-stone-800 underline decoration-stone-300 underline-offset-4 hover:decoration-stone-800"
+              >
+                The cut library
+              </Link>{' '}
+              sets out the shapes Shewah works to, each with its proportion and what it suits.
+            </p>
           </div>
 
           {/* Lead form (preserves existing LeadForm behaviour) */}
