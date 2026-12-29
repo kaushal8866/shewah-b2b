@@ -85,6 +85,14 @@ function ratioText(ratio: number): string {
   return `${ratio.toFixed(2)} : 1`;
 }
 
+/**
+ * A stone drawn square. "1.00 long for every 1 wide, or 1.00 wide for every 1
+ * long" is true and tells a reader nothing, so a square reads as a square.
+ */
+function isSquare(ratio: number): boolean {
+  return Math.abs(ratio - 1) < 0.015;
+}
+
 /** The description carries the proportion line; keep whatever else it says. */
 function noteBeyondRatio(description: string | null): string {
   return (description || "")
@@ -169,9 +177,13 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   // and no ordinal - many cuts share a ratio, so a rank would be a tie-break
   // dressed up as a fact.
   const description = measured
-    ? `${cut.name}${code}: ${measured.r.toFixed(2)} long for every 1 wide, ${(1 / measured.r).toFixed(
-        2,
-      )} wide for every 1 long.${
+    ? `${cut.name}${code}: ${
+        isSquare(measured.r)
+          ? `the same length and width, ${ratioText(measured.r)}`
+          : `${measured.r.toFixed(2)} long for every 1 wide, ${(1 / measured.r).toFixed(
+              2,
+            )} wide for every 1 long`
+      }.${
         near.length ? ` Nearest proportions in the library: ${near.map((n) => n.cut.name).join(", ")}.` : ""
       }`
     : `${cut.name}${code}, from the Shewah cut library. Ask about this cut on WhatsApp.`;
@@ -274,8 +286,11 @@ export default async function CutPage({ params }: { params: { slug: string } }) 
 
           {measured ? (
             <p className="cuts-note">
-              {ratioText(measured.r)} means {measured.r.toFixed(2)} long for every 1 wide, or{" "}
-              {(1 / measured.r).toFixed(2)} wide for every 1 long.
+              {isSquare(measured.r)
+                ? `${ratioText(measured.r)} means the stone is the same length and width.`
+                : `${ratioText(measured.r)} means ${measured.r.toFixed(2)} long for every 1 wide, or ${(
+                    1 / measured.r
+                  ).toFixed(2)} wide for every 1 long.`}
             </p>
           ) : null}
 
@@ -312,7 +327,13 @@ export default async function CutPage({ params }: { params: { slug: string } }) 
             </p>
           ) : null}
 
-          <a className="cuts-ask" href={ask} target="_blank" rel="noopener noreferrer">
+          <a
+            className="cuts-ask"
+            href={ask}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ marginTop: 28 }}
+          >
             Ask about this cut
           </a>
 
