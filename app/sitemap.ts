@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next'
 import { supabasePublic } from '@/lib/supabasePublic'
 import { getBlogSettingsCached } from '@/lib/blog/storage'
 import { isInternalTestBlogArtifact } from '@/lib/blog/types'
+import { cutSlugs } from '@/lib/cutSlug'
 
 export const revalidate = 3600
 
@@ -60,6 +61,45 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   } catch (err) {
     console.error('[sitemap] Failed to query products:', err)
+    throw err
+  }
+
+  // 1b. The cut library: one page per active cut. The address comes from
+  // cutSlugs(), the same function the pages resolve against, so a duplicate
+  // name carries the same code suffix here as it does on the page itself.
+  let cutEntries: MetadataRoute.Sitemap = []
+  let latestCutDate = STATIC_CONTENT_LAST_MODIFIED
+  try {
+    const { data: cutRows, error: cutsError } = await supabasePublic
+      .from('products')
+      .select('id, code, name, slug, updated_at, is_active')
+      .ilike('category', 'cuts')
+      .eq('is_active', true)
+
+    if (cutsError) {
+      throw new Error(`[sitemap] cuts query failed: ${cutsError.message}`)
+    }
+
+    if (Array.isArray(cutRows)) {
+      const rows = cutRows.filter((c: any) => c && c.is_active !== false)
+      const slugs = cutSlugs(rows as any)
+      cutEntries = rows
+        .map((c: any) => {
+          const slug = slugs.get(c.id)
+          if (!slug) return null
+          const modDate = c.updated_at ? new Date(c.updated_at) : STATIC_CONTENT_LAST_MODIFIED
+          if (modDate > latestCutDate) latestCutDate = modDate
+          return {
+            url: `${baseUrl}/cuts/${slug}`,
+            lastModified: modDate,
+            changeFrequency: 'monthly' as const,
+            priority: 0.5,
+          }
+        })
+        .filter((entry): entry is MetadataRoute.Sitemap[number] => Boolean(entry))
+    }
+  } catch (err) {
+    console.error('[sitemap] Failed to query cuts:', err)
     throw err
   }
 
@@ -141,6 +181,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/terms`, lastModified: STATIC_CONTENT_LAST_MODIFIED, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${baseUrl}/about`, lastModified: STATIC_CONTENT_LAST_MODIFIED, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${baseUrl}/business`, lastModified: STATIC_CONTENT_LAST_MODIFIED, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${baseUrl}/cuts`, lastModified: latestCutDate, changeFrequency: 'monthly', priority: 0.6 },
     ...(isBlogEnabled
       ? [{ url: `${baseUrl}/blog`, lastModified: latestBlogDate, changeFrequency: 'daily' as const, priority: 0.8 }]
       : []),
@@ -148,7 +189,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Deduplicate by normalized URL
   const deduped = new Map<string, MetadataRoute.Sitemap[number]>()
-  for (const entry of [...staticRoutes, ...productEntries, ...blogEntries]) {
+  for (const entry of [...staticRoutes, ...productEntries, ...blogEntries, ...cutEntries]) {
     if (!deduped.has(entry.url)) {
       deduped.set(entry.url, entry)
     }
