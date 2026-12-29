@@ -78,40 +78,48 @@ export async function POST(req: NextRequest) {
   const full_name      = clean(body?.full_name,  120)
   const city           = clean(body?.city,       100)
   const whatsapp       = clean(body?.whatsapp,   40)
+  const email          = clean(body?.email, 200)
   // Step-2 / optional fields
   const store_name     = clean(body?.store_name, 200)
   const monthly_volume = clean(body?.monthly_volume, 40) || ''
-  if (!full_name || !city || !whatsapp) {
+
+  // The trade page is aimed at jewellers outside India, so a number or an email
+  // is enough to reach someone. Before this, a UK or US number was rejected
+  // outright and email alone was not a route in at all.
+  if (!full_name || !city || (!whatsapp && !email)) {
     return NextResponse.json(
-      { ok: false, error: 'Please fill your name, WhatsApp number and city.' },
+      { ok: false, error: 'Please give us your name, city, and a phone number or an email address.' },
       { status: 400 },
     )
   }
-  // Strict India 10-digit phone (allow optional +91 / 91 / 0 prefix).
-  const validIndian = (raw: string): boolean => {
-    const d10 = raw.replace(/\D/g, '').replace(/^(0|91)/, '')
-    return d10.length === 10 && /^[6-9]/.test(d10)
+
+  // A number with its country code, or the plain Indian mobile that worked
+  // before. E.164 allows 15 digits; the lower bound keeps obvious typos out
+  // without insisting on a particular country's format.
+  const validPhone = (raw: string): boolean => {
+    const digits = raw.replace(/\D/g, '').replace(/^00/, '')
+    if (/^\+/.test(raw.trim())) return digits.length >= 8 && digits.length <= 15
+    return digits.length >= 10 && digits.length <= 15
   }
-  if (!validIndian(whatsapp)) {
+  if (whatsapp && !validPhone(whatsapp)) {
     return NextResponse.json(
-      { ok: false, error: 'Please enter a valid 10-digit Indian WhatsApp number.' },
+      { ok: false, error: 'Please enter the number with its country code, for example +44 20 7946 0958.' },
       { status: 400 },
     )
   }
-  // Phone is now optional; default to the WhatsApp number when omitted.
+  // Phone is optional; default to the WhatsApp number when omitted.
   const phoneRaw = clean(body?.phone, 40)
-  if (phoneRaw && !validIndian(phoneRaw)) {
+  if (phoneRaw && !validPhone(phoneRaw)) {
     return NextResponse.json(
-      { ok: false, error: 'Please enter a valid 10-digit phone number, or leave it blank.' },
+      { ok: false, error: 'Please enter the phone number with its country code, or leave it blank.' },
       { status: 400 },
     )
   }
-  const phone = phoneRaw || whatsapp
+  const phone = phoneRaw || whatsapp || null
 
   if (monthly_volume && !ALLOWED_VOLUMES.has(monthly_volume)) {
     return NextResponse.json({ ok: false, error: 'Invalid volume choice.' }, { status: 400 })
   }
-  const email = clean(body?.email, 200)
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return NextResponse.json(
       { ok: false, error: 'That email address doesn\'t look right.' },
@@ -137,7 +145,9 @@ export async function POST(req: NextRequest) {
     store_name,
     city,
     phone,
-    whatsapp,
+    // Kept as an empty string rather than null: every reader of this column
+    // (the lead inbox, the notification payload, the CAPI event) expects text.
+    whatsapp: whatsapp || '',
     email,
     gst_number:     clean(body?.gst_number,   40),
     monthly_volume: monthly_volume || null,
