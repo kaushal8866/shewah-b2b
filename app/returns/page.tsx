@@ -71,7 +71,7 @@ export default function ReturnsPolicyPage() {
               To initiate a return or resizing request:
             </p>
             <ol className="list-decimal pl-5 space-y-1.5 mt-2">
-              <li>Contact our concierge team at <a href="mailto:concierge@shewah.co" className="text-[#051F34] underline font-medium hover:text-[#CB9274]">concierge@shewah.co</a> or WhatsApp at <a href="https://wa.me/919662266360" target="_blank" rel="noopener noreferrer" className="text-[#051F34] underline font-medium hover:text-[#CB9274]">+91 96622 66360</a> within 14 days of delivery.</li>
+              <li>Contact our concierge team at <a href="mailto:care@shewah.co" className="text-[#051F34] underline font-medium hover:text-[#CB9274]">care@shewah.co</a> or WhatsApp at <a href="https://wa.me/919662266360" target="_blank" rel="noopener noreferrer" className="text-[#051F34] underline font-medium hover:text-[#CB9274]">+91 96622 66360</a> within 14 days of delivery.</li>
               <li>We will issue a formal Return Merchandise Authorization (RMA) along with a prepaid, fully insured courier label.</li>
               <li>Once our gemological inspection team confirms the condition of the piece and certification, your refund will be processed to the original payment method within 5–7 business days.</li>
             </ol>
