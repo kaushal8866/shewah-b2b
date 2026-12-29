@@ -56,10 +56,16 @@ function readLandingVariant(): string | null {
   return isLandingVariant(v) ? v : null
 }
 
-const validIndianMobile = (raw: string): boolean => {
-  const d10 = raw.replace(/\D/g, '').replace(/^(0|91)/, '')
-  return d10.length === 10 && /^[6-9]/.test(d10)
+// A number with its country code, or the plain Indian mobile that worked
+// before. E.164 allows 15 digits; the lower bound keeps obvious typos out
+// without insisting on a particular country's format.
+const validPhone = (raw: string): boolean => {
+  const digits = raw.replace(/\D/g, '').replace(/^00/, '')
+  if (/^\+/.test(raw.trim())) return digits.length >= 8 && digits.length <= 15
+  return digits.length >= 10 && digits.length <= 15
 }
+
+const validEmail = (raw: string): boolean => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw.trim())
 
 export default function LeadForm({
   compact = false,
@@ -82,20 +88,26 @@ export default function LeadForm({
   }
 
   function validateStep1(): string | null {
-    if (!f.full_name.trim() || !f.whatsapp.trim() || !f.city.trim()) {
-      return 'Please fill your name, WhatsApp number and city.'
+    if (!f.full_name.trim() || !f.city.trim()) {
+      return 'Please fill your name and city.'
     }
-    if (!validIndianMobile(f.whatsapp)) {
-      return 'Please enter a valid 10-digit Indian WhatsApp number.'
+    if (!f.whatsapp.trim() && !f.email.trim()) {
+      return 'Please add a phone number or an email address so we can reach you.'
+    }
+    if (f.whatsapp.trim() && !validPhone(f.whatsapp)) {
+      return 'Please enter the number with its country code, for example +44 20 7946 0958.'
+    }
+    if (f.email.trim() && !validEmail(f.email)) {
+      return 'That email address doesn\u2019t look right.'
     }
     return null
   }
 
   function validateStep2(): string | null {
-    if (!f.phone_same_as_whatsapp && f.phone.trim() && !validIndianMobile(f.phone)) {
-      return 'Please enter a valid 10-digit phone number, or check "same as WhatsApp".'
+    if (!f.phone_same_as_whatsapp && f.phone.trim() && !validPhone(f.phone)) {
+      return 'Please enter the phone number with its country code, or check "same as WhatsApp".'
     }
-    if (f.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) {
+    if (f.email.trim() && !validEmail(f.email)) {
       return 'That email address doesn\u2019t look right.'
     }
     return null
@@ -218,16 +230,23 @@ export default function LeadForm({
         <input className={inputCls} value={f.full_name} onChange={e => set('full_name', e.target.value)} required />
       </div>
       <div>
-        <label className="block text-xs font-medium text-stone-700 mb-1">WhatsApp number *</label>
+        <label className="block text-xs font-medium text-stone-700 mb-1">
+          Phone / WhatsApp <span className="text-stone-400 font-normal">(with country code)</span>
+        </label>
         <input
           type="tel"
           inputMode="tel"
           className={inputCls}
           value={f.whatsapp}
           onChange={e => set('whatsapp', e.target.value)}
-          placeholder="10-digit Indian mobile"
-          required
+          placeholder="+91 96622 66360 or +44 20 7946 0958"
         />
+      </div>
+      <div>
+        <label className="block text-xs font-medium text-stone-700 mb-1">
+          Email <span className="text-stone-400 font-normal">(or email instead)</span>
+        </label>
+        <input type="email" className={inputCls} value={f.email} onChange={e => set('email', e.target.value)} />
       </div>
       <div>
         <label className="block text-xs font-medium text-stone-700 mb-1">City *</label>
@@ -262,10 +281,6 @@ export default function LeadForm({
         </div>
       )}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div>
-          <label className="block text-xs font-medium text-stone-700 mb-1">Email <span className="text-stone-400 font-normal">(optional)</span></label>
-          <input type="email" className={inputCls} value={f.email} onChange={e => set('email', e.target.value)} />
-        </div>
         <div>
           <label className="block text-xs font-medium text-stone-700 mb-1">GST <span className="text-stone-400 font-normal">(optional)</span></label>
           <input className={inputCls} value={f.gst_number} onChange={e => set('gst_number', e.target.value)} />
