@@ -119,7 +119,7 @@ export default function TermsOfServicePage() {
             <div className="p-4 bg-white border border-[#E3DBD4] space-y-1 text-xs">
               <p><strong>Shewah High Jewellery Atelier</strong></p>
               <p>Surat Diamond Bourse / Katargam, Surat, Gujarat 395004, India</p>
-              <p>Inquiries: <a href="mailto:concierge@shewah.co" className="underline">concierge@shewah.co</a> | WhatsApp: +91 96622 66360</p>
+              <p>Inquiries: <a href="mailto:care@shewah.co" className="underline">care@shewah.co</a> | WhatsApp: +91 96622 66360</p>
             </div>
           </div>
         </div>
