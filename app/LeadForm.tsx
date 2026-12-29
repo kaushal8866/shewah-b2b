@@ -200,13 +200,13 @@ export default function LeadForm({
             <p className="mt-1 text-sm text-emerald-800">
               {f.whatsapp.trim() ? (
                 <>
-                  Your assigned partner manager will reach out on WhatsApp within one business day. Save this number to your contacts so it doesn&rsquo;t go to spam:{' '}
+                  Your assigned partner manager will be in touch on WhatsApp. Save this number to your contacts so it doesn&rsquo;t go to spam:{' '}
                   <span className="font-medium">{`+${wa.slice(0,2)} ${wa.slice(2,7)} ${wa.slice(7)}`}</span>.
                 </>
               ) : (
                 <>
                   Your assigned partner manager will email you at{' '}
-                  <span className="font-medium">{f.email.trim()}</span> within one business day.
+                  <span className="font-medium">{f.email.trim()}</span>.
                 </>
               )}
             </p>
