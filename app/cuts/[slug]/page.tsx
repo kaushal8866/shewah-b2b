@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { supabasePublic } from "@/lib/supabasePublic";
 import { cutSlugs } from "@/lib/cutSlug";
 import "@/components/cuts/cuts.css";
@@ -47,9 +47,17 @@ async function getCuts(): Promise<Cut[]> {
   return (data || []) as Cut[];
 }
 
-async function resolve(rawKey: string): Promise<{ cut: Cut | null; href: string | null }> {
+function formerSlugs(c: Cut): string[] {
+  const attrs = (c.attributes || {}) as Record<string, unknown>;
+  const list = attrs.former_slugs;
+  return Array.isArray(list) ? list.filter((s): s is string => typeof s === "string") : [];
+}
+
+async function resolve(
+  rawKey: string,
+): Promise<{ cut: Cut | null; href: string | null; moved: boolean }> {
   const key = safeKey(rawKey);
-  if (!key) return { cut: null, href: null };
+  if (!key) return { cut: null, href: null, moved: false };
   const cuts = await getCuts();
   const slugs = cutSlugs(cuts);
   const lower = key.toLowerCase();
@@ -59,7 +67,14 @@ async function resolve(rawKey: string): Promise<{ cut: Cut | null; href: string 
     cuts.find((c) => (c.code || "").toLowerCase() === lower) ||
     cuts.find((c) => c.id === key) ||
     null;
-  return { cut, href: cut ? slugs.get(cut.id) || null : null };
+  if (cut) return { cut, href: slugs.get(cut.id) || null, moved: false };
+
+  // A slug this cut used to have, from before it was renamed. Answer with a
+  // permanent redirect to where the cut lives now, so the old link keeps
+  // working and search engines follow it.
+  const moved = cuts.find((c) => formerSlugs(c).some((s) => s.toLowerCase() === lower));
+  if (moved) return { cut: moved, href: slugs.get(moved.id) || null, moved: true };
+  return { cut: null, href: null, moved: false };
 }
 
 export async function generateStaticParams() {
@@ -88,7 +103,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 }
 
 export default async function CutPage({ params }: { params: { slug: string } }) {
-  const { cut } = await resolve(decodeURIComponent(params.slug));
+  const { cut, href, moved } = await resolve(decodeURIComponent(params.slug));
+  if (moved && href) permanentRedirect(`/cuts/${href}`);
   if (!cut) notFound();
 
   const attrs = (cut.attributes || {}) as Record<string, unknown>;
