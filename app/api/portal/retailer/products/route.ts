@@ -29,16 +29,10 @@ export async function GET() {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
   }
 
-  // The cut library is a set of shapes with no price, and a price list is the
-  // one place they do not belong: 143 rows at zero next to real pieces reads as
-  // free stock. Filtered here rather than by flipping each record, so it cannot
-  // drift if a cut is edited. Null categories stay in, since not ilike alone
-  // would drop them.
   const { data, error } = await supabaseAdmin
     .from('products')
     .select(LIST_COLS)
     .eq('is_active', true)
-    .or('category.is.null,category.not.ilike.cuts')
     .order('code')
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
@@ -46,7 +40,16 @@ export async function GET() {
   // Surface the cheapest karat row so the catalog list can show
   // "Starts from ₹X (9kt)" without re-deriving on the client.
   type StartsFrom = { karat: number; trade: number }
-  const rows: ProductListRow[] = (data || []) as ProductListRow[]
+  // The cut library is a set of shapes with no price, and a price list is the
+  // one place they do not belong: 143 rows at zero next to real pieces reads as
+  // free stock. Dropped here rather than by flipping each record, so it cannot
+  // drift when a cut is edited. Done in code, not in the query, because the
+  // PostgREST `or` form that would keep null categories - or(category.is.null,
+  // category.not.ilike.cuts) - silently returned every row when tested against
+  // this database, and a filter that quietly does nothing is worse than none.
+  const rows: ProductListRow[] = ((data || []) as ProductListRow[]).filter(
+    (p) => String(p.category || '').trim().toLowerCase() !== 'cuts',
+  )
   // Find the truly cheapest karat row (lowest trade price). For typical labour
   // configurations this is 9kt, but we never assume — labour rates can invert
   // the ordering and the UX promises "starts from the cheapest option."
