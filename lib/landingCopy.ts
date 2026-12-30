@@ -300,11 +300,11 @@ export const TRADE_ANSWERS: TradeAnswer[] = [
   },
   {
     q: 'Can I order a custom design?',
-    a: 'Yes. Send a sketch, a reference photo or a CAD brief. Shewah produces CAD renders for approval, then has the piece made to that approved design. Custom work covers rings, tennis bracelets and necklaces, studs, pendants and sets, in lab-grown or natural diamonds.',
+    a: 'Yes. Send a sketch, a reference photo or a CAD brief. Shewah produces CAD renders for approval, then has the piece made to that approved design. Custom work covers rings, tennis bracelets and necklaces, studs, pendants and sets, in lab-grown diamonds.',
   },
   {
     q: 'What stones and metals does Shewah work in?',
-    a: 'Lab-grown diamonds are the core range, with natural diamonds available on request. Pieces are made in solid 18K or 14K gold.',
+    a: 'All Shewah pieces are set with lab-grown diamonds. Pieces are made in solid 18K or 14K gold.',
   },
   {
     q: 'How do I see prices?',
