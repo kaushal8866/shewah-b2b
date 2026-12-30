@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Made-to-Order Diamond Jewellery for Jewellers & Trade Buyers',
     description:
-      'Made-to-order lab-grown and natural diamond jewellery for the trade. Production at our factory partner in Surat, quotes on WhatsApp.',
+      'Made-to-order lab-grown diamond jewellery for the trade. Production at our factory partner in Surat, quotes on WhatsApp.',
     url: PAGE_URL,
     siteName: 'Shewah',
     type: 'website',
@@ -94,7 +94,7 @@ const jsonLd = {
       serviceType: 'Made-to-order diamond jewellery',
       provider: { '@id': `${SITE}/#organization` },
       description:
-        'Made-to-order diamond jewellery for independent jewellers and trade buyers, in solid 18K or 14K gold, with lab-grown diamonds as the core range and natural diamonds on request. Production is placed with Shewah\'s factory partner in Surat; quotes are given per job on WhatsApp.',
+        'Made-to-order diamond jewellery for independent jewellers and trade buyers, in solid 18K or 14K gold, set with lab-grown diamonds. Production is placed with Shewah\'s factory partner in Surat; quotes are given per job on WhatsApp.',
     },
     {
       '@type': 'FAQPage',
