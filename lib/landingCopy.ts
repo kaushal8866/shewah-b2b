@@ -22,7 +22,7 @@ export const HERO = {
 
 export const STATS = [
   { value: '100% Solid', label: '18K & 14K Gold Hallmark' },
-  { value: 'Certified',  label: 'Natural & Lab-Grown Diamonds' },
+  { value: 'Certified',  label: 'Lab-Grown Diamonds' },
   { value: 'Surat',      label: 'Factory partner base' },
   { value: '48h',        label: 'Custom CAD Turnaround' },
 ]
@@ -333,7 +333,7 @@ export const TRADE_ESSENTIALS = {
     },
     {
       label: 'Diamonds',
-      body: 'Lab-grown and made to order, so you order the shape and size you need rather than what happens to be held. Natural stones on request.',
+      body: 'Lab-grown and made to order, so you order the shape and size you need rather than what happens to be held.',
     },
   ],
 }
