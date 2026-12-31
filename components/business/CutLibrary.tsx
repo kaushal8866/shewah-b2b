@@ -146,7 +146,7 @@ const CUTS: Cut[] = [
   { name: "PUKET", slug: "puket" },
   { name: "RADIANT M", slug: "radiant-m" },
   { name: "RADIANT ORIAN", slug: "radiant-orian" },
-  { name: "RADIANT UNIQUE", slug: "radiant-unique" },
+  { name: "RADIANT", slug: "radiant-unique" },
   { name: "RHOMBOID", slug: "romboid" },
   { name: "ROUND", slug: "round-1" },
   { name: "ROUND 18 ARROW", slug: "round-18-arrow" },
