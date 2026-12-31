@@ -72,6 +72,7 @@ export default function LeadForm({
   multiStep = false,
   whatsappE164,
   thankYouPath = '/consultation/thank-you',
+  phonePlaceholder = 'e.g. +91 98765 43210',
 }: {
   compact?: boolean
   multiStep?: boolean
@@ -81,6 +82,10 @@ export default function LeadForm({
    *  commission confirmation, and so a trade signup stops firing the bespoke
    *  Lead event that /consultation/thank-you raises on load. */
   thankYouPath?: string
+  /** The example number shown in the phone field. Defaults to the Indian
+   *  example the D2C and partner pages want; the trade enquiry passes an
+   *  international one because it is aimed at jewellers abroad. */
+  phonePlaceholder?: string
 }) {
   const wa = (whatsappE164 || BRAND.whatsappE164).replace(/\D/g, '')
   const [f, setF] = useState<FormState>(empty)
@@ -256,7 +261,7 @@ export default function LeadForm({
           className={inputCls}
           value={f.whatsapp}
           onChange={e => set('whatsapp', e.target.value)}
-          placeholder="e.g. +44 20 7946 0958"
+          placeholder={phonePlaceholder}
         />
       </div>
       <div>
