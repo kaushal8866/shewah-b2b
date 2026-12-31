@@ -30,7 +30,7 @@ export const revalidate = 300
 export const metadata = {
   title: 'SHEWAH | Fine Jewellery Atelier & Certified Diamonds',
   description:
-    'Handcrafted fine jewellery individually made to order in solid 18K gold. Certified natural and lab-grown diamonds, bespoke commissions, and fine jewellery suites with worldwide insured delivery.',
+    'Handcrafted fine jewellery individually made to order in solid 18K gold. Certified lab-grown diamonds, bespoke commissions, and fine jewellery suites with worldwide insured delivery.',
   alternates: {
     canonical: 'https://shewah.co',
   },
