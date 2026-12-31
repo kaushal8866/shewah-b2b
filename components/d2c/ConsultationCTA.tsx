@@ -14,7 +14,7 @@ export default function ConsultationCTA() {
     {
       icon: Shield,
       title: 'Certified Diamond Curation',
-      desc: 'Compare certified natural or lab-grown diamonds selected for ideal light performance.',
+      desc: 'Certified lab-grown diamonds selected for ideal light performance.',
     },
     {
       icon: Clock,

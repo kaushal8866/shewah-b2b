@@ -96,10 +96,10 @@ export default function SEOContent() {
 
             <div>
               <h3 className="font-serif text-base text-[#051F34] font-normal mb-2">
-                Lab-Grown & Natural Diamond Excellence
+                Lab-Grown Diamond Excellence
               </h3>
               <p>
-                Whether you select Earth-mined stones or lab-grown diamonds, every focal gem is accompanied by independent dossiers from IGI or GIA. Every stone meets DEF colourless and VVS/VS clarity benchmarks, set by skilled jewelers for superior fire and scintillation.
+                Every focal lab-grown gem is accompanied by independent dossiers from IGI or GIA. Every stone meets DEF colourless and VVS/VS clarity benchmarks, set by skilled jewelers for superior fire and scintillation. Natural diamonds are available on request.
               </p>
             </div>
 

@@ -16,9 +16,9 @@ const FAQS: FAQItem[] = [
       'Yes. Every focal diamond and high jewellery piece is accompanied by an independent grading dossier from premier institutions—principally IGI (International Gemological Institute) or GIA (Gemological Institute of America). The report includes an individual certificate number micro-inscribed directly onto the diamond’s girdle with a laser, verifiable in worldwide databases.',
   },
   {
-    question: 'What is the difference between Natural and Lab-Grown diamonds at SHEWAH?',
+    question: 'What are SHEWAH lab-grown diamonds?',
     answer:
-      'Chemically, physically, and optically, our lab-grown and natural diamonds are identical pure crystallized carbon. Both possess identical hardness (10 on the Mohs scale), refractive index (2.42), and scintillation. The distinction lies in origin: natural diamonds crystallized beneath the Earth’s mantle over billions of years, while lab diamonds are cultivated in specialized plasma chambers. We curate both to the highest optical standards (DEF colour, VVS/VS clarity) and declare provenance transparently.',
+      'Lab-grown diamonds are pure crystallized carbon with the same hardness (10 on the Mohs scale), refractive index (2.42) and scintillation as a mined diamond; they are grown from carbon seeds in a plasma chamber rather than formed underground. Every SHEWAH piece is set with lab-grown diamonds, curated to DEF colour and VVS/VS clarity. Natural diamonds are available on request.',
   },
   {
     question: 'How does made-to-order crafting work and what is the lead time?',

@@ -20,7 +20,6 @@ export default function MegaMenu({ categories = DEFAULT_NON_EMPTY_CATEGORIES, on
   ]
 
   const diamondEducation = [
-    { label: 'Natural Mined Diamonds', href: '/diamonds', badge: 'Certified' },
     { label: 'Certified Lab-Grown', href: '/diamonds', badge: 'Certified' },
     { label: 'The 4Cs Optical Standards', href: '/diamonds' },
     { label: 'Diamond Silhouette Guide', href: '/jewellery' },

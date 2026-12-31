@@ -31,8 +31,8 @@ export default function DiamondDiscovery() {
           </p>
         </div>
 
-        {/* 1. Natural vs Lab-Grown Education Comparison */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+        {/* 1. Lab-Grown Diamond Education */}
+        <div className="grid grid-cols-1 gap-8 mb-6">
           {/* Lab-Grown Card */}
           <div className="p-8 sm:p-10 rounded-none bg-[#F6F4F2] border border-[#E3DBD4] space-y-5 relative overflow-hidden transition-colors hover:border-[#051F34]">
             <div className="flex items-center justify-between">
@@ -70,45 +70,11 @@ export default function DiamondDiscovery() {
               </Link>
             </div>
           </div>
-
-          {/* Natural Mined Card */}
-          <div className="p-8 sm:p-10 rounded-none bg-[#F6F4F2] border border-[#E3DBD4] space-y-5 relative overflow-hidden transition-colors hover:border-[#051F34]">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] uppercase tracking-[0.2em] text-[#CB9274] font-semibold">
-                Geological Heritage
-              </span>
-              <span className="text-[9px] px-2 py-0.5 bg-[#051F34] text-white font-mono uppercase tracking-wider">
-                GIA Graded
-              </span>
-            </div>
-            <h3 className="font-serif text-2xl sm:text-3xl text-[#051F34] font-normal">
-              Natural Mined Diamonds
-            </h3>
-            <p className="text-xs sm:text-sm text-[#69727D] leading-relaxed font-light">
-              Crystallized billions of years ago beneath the earth's crust. Sourced through conflict-free Kimberley Process channels and faceted to exacting geometric proportions.
-            </p>
-            <ul className="text-xs text-[#30373E] space-y-2.5 pt-3 border-t border-[#E3DBD4]">
-              <li className="flex items-center gap-2">
-                <Check className="w-3.5 h-3.5 text-[#CB9274]" /> 100% Conflict-Free & Kimberley Certified
-              </li>
-              <li className="flex items-center gap-2">
-                <Check className="w-3.5 h-3.5 text-[#CB9274]" /> Official GIA Dossier with Unique Micro-Inscription
-              </li>
-              <li className="flex items-center gap-2">
-                <Check className="w-3.5 h-3.5 text-[#CB9274]" /> Geological Rarity
-              </li>
-            </ul>
-            <div className="pt-2">
-              <Link
-                href="/jewellery?diamondType=natural"
-                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-semibold text-[#051F34] hover:text-[#CB9274] transition-colors"
-              >
-                <span>Browse Natural Diamond Pieces</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </div>
         </div>
+
+        <p className="text-sm text-[#69727D] font-light leading-relaxed mb-16">
+          Natural diamonds are available on request.
+        </p>
 
         {/* 2. Shop by Diamond Shape Modules */}
         <div className="border-t border-[#E3DBD4] pt-14 space-y-8">

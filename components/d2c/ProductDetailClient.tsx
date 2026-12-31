@@ -37,8 +37,7 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
     initialProduct.configurationSchema?.metals?.[0]?.id ||
     (initialProduct.specifications?.metalType === 'silver' ? 'silver' : 'yellow')
 
-  const defaultDiamondType =
-    initialProduct.configurationSchema?.stones?.[0]?.type === 'natural' ? 'natural' : 'lab_grown'
+  const defaultDiamondType = 'lab_grown'
 
   const defaultRingSize =
     initialProduct.configurationSchema?.defaultSize ||
@@ -150,8 +149,6 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
     let certificationLabel: string
     if (!hasDiamonds) {
       certificationLabel = '—'
-    } else if (isNatural) {
-      certificationLabel = 'Certified Natural Diamonds'
     } else {
       certificationLabel = 'Certified Lab-Grown Diamonds'
     }
@@ -223,15 +220,16 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
 
     const schemaStones = product.configurationSchema?.stones
     if (schemaStones !== undefined) {
-      return schemaStones.map((s) => ({
-        type: (s.type === 'lgd' ? 'lab_grown' : s.type) as 'lab_grown' | 'natural',
-        name: s.type === 'natural' ? 'Natural Mined Diamond' : 'Lab-Grown Diamond',
-        sub: s.type === 'natural' ? 'Certified • Geological Origin' : labGrownSub,
-      }))
+      return schemaStones
+        .filter((s) => s.type !== 'natural')
+        .map((s) => ({
+          type: 'lab_grown' as const,
+          name: 'Lab-Grown Diamond',
+          sub: labGrownSub,
+        }))
     }
     return [
       { type: 'lab_grown' as const, name: 'Lab-Grown Diamond', sub: labGrownSub },
-      { type: 'natural' as const, name: 'Natural Mined Diamond', sub: 'Certified • Geological Origin' },
     ]
   }, [product.configurationSchema?.stones, product.specifications])
 
@@ -529,7 +527,7 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
             {availableStones.length > 0 && (
               <div className="space-y-2">
                 <label className="text-xs uppercase tracking-wider font-semibold text-[#2A241B] flex items-center justify-between">
-                  <span>Diamond Origin &amp; Certification</span>
+                  <span>Diamond Certification</span>
                 </label>
                 <div className={`grid ${availableStones.length === 1 ? 'grid-cols-1' : 'grid-cols-2'} gap-2`}>
                   {availableStones.map((s) => (
