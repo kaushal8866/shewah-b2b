@@ -87,7 +87,7 @@ export async function GET() {
   <channel>
     <title>SHEWAH Journal | Fine Jewellery Editorial</title>
     <link>${baseUrl}/blog</link>
-    <description>Essays on high jewellery craftsmanship, gemstone science, natural solitaires, and atelier heritage.</description>
+    <description>Essays on high jewellery craftsmanship, gemstone science and atelier heritage.</description>
     <language>en-IN</language>
     <copyright>© ${new Date().getFullYear()} SHEWAH Atelier. All rights reserved.</copyright>
     <atom:link href="${baseUrl}/blog/rss.xml" rel="self" type="application/rss+xml" />
