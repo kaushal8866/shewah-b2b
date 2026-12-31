@@ -27,9 +27,8 @@ export default function DiamondsPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 font-sans">
+        <div className="grid grid-cols-1 gap-8 font-sans">
           <div className="bg-white p-8 border border-[#E3DBD4] space-y-4">
-            <span className="text-[10px] uppercase tracking-[0.2em] text-[#CB9274] font-medium">Option A</span>
             <h3 className="font-serif text-2xl text-[#051F34] font-normal">Lab-Grown Diamonds</h3>
             <p className="text-xs text-[#69727D] leading-relaxed">
               Optically, chemically, and physically identical to mined diamonds. Created using advanced CVD and HPHT technology mimicking Earth’s mantle pressure. Certified by IGI (International Gemological Institute) with laser inscription.
@@ -40,20 +39,10 @@ export default function DiamondsPage() {
               <li className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-[#5C7F5F]" /> Ideal / Excellent Cut</li>
             </ul>
           </div>
-
-          <div className="bg-white p-8 border border-[#E3DBD4] space-y-4">
-            <span className="text-[10px] uppercase tracking-[0.2em] text-[#CB9274] font-medium">Option B</span>
-            <h3 className="font-serif text-2xl text-[#051F34] font-normal">Natural Mined Diamonds</h3>
-            <p className="text-xs text-[#69727D] leading-relaxed">
-              Formed over billions of years in the earth’s crust. Ethically sourced and certified by accredited gemological laboratories with official grading reports.
-            </p>
-            <ul className="text-xs text-[#69727D] space-y-1.5 pt-2">
-              <li className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-[#5C7F5F]" /> Ethically Sourced</li>
-              <li className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-[#5C7F5F]" /> GIA / IGI Grading Report</li>
-              <li className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-[#5C7F5F]" /> Rare Geological Heirlooms</li>
-            </ul>
-          </div>
         </div>
+        <p className="text-xs text-[#69727D] font-sans mt-6">
+          Natural diamonds are available on request.
+        </p>
       </div>
     </StoreLayout>
   )
