@@ -256,7 +256,7 @@ export default function LeadForm({
           className={inputCls}
           value={f.whatsapp}
           onChange={e => set('whatsapp', e.target.value)}
-          placeholder="e.g. +91 98765 43210"
+          placeholder="e.g. +44 20 7946 0958"
         />
       </div>
       <div>
