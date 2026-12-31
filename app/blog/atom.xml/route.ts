@@ -85,7 +85,7 @@ export async function GET() {
   const atomXml = `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>SHEWAH Journal</title>
-  <subtitle>Essays on high jewellery craftsmanship, gemstone science, natural solitaires, and atelier heritage.</subtitle>
+  <subtitle>Essays on high jewellery craftsmanship, gemstone science and atelier heritage.</subtitle>
   <link href="${baseUrl}/blog/atom.xml" rel="self" />
   <link href="${baseUrl}/blog" rel="alternate" />
   <id>${baseUrl}/blog</id>
