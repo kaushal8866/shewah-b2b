@@ -25,7 +25,7 @@ export default function BespokeSection() {
     {
       num: '04',
       title: 'Insured Delivery',
-      desc: 'Certified by IGI or GIA where applicable, and delivered with full door-to-door insurance.',
+      desc: 'IGI certified above 1 carat, with GIA certification available on request, and delivered with full door-to-door insurance.',
     },
   ]
 

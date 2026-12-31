@@ -28,7 +28,7 @@ export default function HeroSection({
   secondaryCtaHref = '/consultation',
 }: HeroSectionProps) {
   const pillars = [
-    { icon: Diamond, title: 'Certified Diamonds', desc: 'IGI & GIA certified stones' },
+    { icon: Diamond, title: 'Certified Diamonds', desc: 'IGI certified above 1 carat, GIA on request' },
     { icon: Hammer, title: 'Solid 18K Gold', desc: 'Hallmarked precious metals' },
     { icon: ShieldCheck, title: 'Insured Delivery', desc: 'Complimentary insured shipping' },
     { icon: Award, title: 'Made To Order', desc: 'Individually crafted for you' },

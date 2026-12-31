@@ -13,7 +13,7 @@ const FAQS: FAQItem[] = [
   {
     question: 'Are SHEWAH diamonds certified by recognized gemological institutes?',
     answer:
-      'Yes. Every focal diamond and high jewellery piece is accompanied by an independent grading dossier from premier institutions—principally IGI (International Gemological Institute) or GIA (Gemological Institute of America). The report includes an individual certificate number micro-inscribed directly onto the diamond’s girdle with a laser, verifiable in worldwide databases.',
+      'Stones above 1 carat are IGI certified (International Gemological Institute), and GIA certification is available on request. Where a stone is certified, the report carries an individual certificate number micro-inscribed on the diamond’s girdle with a laser, verifiable in worldwide databases.',
   },
   {
     question: 'What are SHEWAH lab-grown diamonds?',

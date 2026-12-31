@@ -179,7 +179,7 @@ export default function Testimonials() {
           </div>
           <span className="hidden sm:inline text-[#E3DBD4]">•</span>
           <div className="flex items-center gap-2">
-            <span className="font-serif text-lg text-[#051F34] font-medium">IGI & GIA</span>
+            <span className="font-serif text-lg text-[#051F34] font-medium">IGI Certified</span>
             <span>Certified Diamond Grading</span>
           </div>
           <span className="hidden sm:inline text-[#E3DBD4]">•</span>

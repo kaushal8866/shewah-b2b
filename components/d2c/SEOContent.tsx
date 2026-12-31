@@ -99,7 +99,7 @@ export default function SEOContent() {
                 Lab-Grown Diamond Excellence
               </h3>
               <p>
-                Every focal lab-grown gem is accompanied by independent dossiers from IGI or GIA. Every stone meets DEF colourless and VVS/VS clarity benchmarks, set by skilled jewelers for superior fire and scintillation. Natural diamonds are available on request.
+                Every focal lab-grown gem above 1 carat is accompanied by independent IGI certification, with GIA available on request. Every stone meets DEF colourless and VVS/VS clarity benchmarks, set by skilled jewelers for superior fire and scintillation. Natural diamonds are available on request.
               </p>
             </div>
 

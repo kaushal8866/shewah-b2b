@@ -27,7 +27,7 @@ export default function DiamondDiscovery() {
             Certified Diamonds, Ethically Sourced
           </h2>
           <p className="text-sm text-[#69727D] font-light leading-relaxed">
-            Every Shewah diamond is carefully selected for superior light performance, cut precision, and independently certified by IGI or GIA.
+            Every Shewah diamond is carefully selected for superior light performance and cut precision. Stones above 1 carat are IGI certified; GIA certification is available on request.
           </p>
         </div>
 
@@ -40,7 +40,7 @@ export default function DiamondDiscovery() {
                 Modern Innovation
               </span>
               <span className="text-[9px] px-2 py-0.5 bg-[#051F34] text-white font-mono uppercase tracking-wider">
-                IGI Certified
+                Lab-Grown
               </span>
             </div>
             <h3 className="font-serif text-2xl sm:text-3xl text-[#051F34] font-normal">

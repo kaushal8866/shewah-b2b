@@ -77,7 +77,7 @@ export default function CollectionFeature({
               </div>
               <div>
                 <span className="text-[10px] uppercase tracking-[0.2em] text-[#69727D] block mb-1">Certification</span>
-                <span className="font-medium text-[#051F34]">IGI / GIA Certified</span>
+                <span className="font-medium text-[#051F34]">IGI certified above 1 carat</span>
               </div>
             </div>
 
