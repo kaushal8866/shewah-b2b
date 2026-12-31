@@ -304,7 +304,7 @@ export const TRADE_ANSWERS: TradeAnswer[] = [
   },
   {
     q: 'What stones and metals does Shewah work in?',
-    a: 'All Shewah pieces are set with lab-grown diamonds. Pieces are made in solid 18K or 14K gold.',
+    a: 'All Shewah pieces are set with lab-grown diamonds, with natural diamonds available on request. Pieces are made in solid 18K or 14K gold.',
   },
   {
     q: 'How do I see prices?',
