@@ -69,7 +69,7 @@ export async function GET() {
     title: 'SHEWAH Journal',
     home_page_url: `${baseUrl}/blog`,
     feed_url: `${baseUrl}/blog/feed.json`,
-    description: 'Essays on high jewellery craftsmanship, gemstone science, natural solitaires, and atelier heritage.',
+    description: 'Essays on high jewellery craftsmanship, gemstone science and atelier heritage.',
     language: 'en-IN',
     favicon: `${baseUrl}/favicon.ico`,
     items,
