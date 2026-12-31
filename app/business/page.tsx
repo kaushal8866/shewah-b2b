@@ -94,7 +94,7 @@ const jsonLd = {
       serviceType: 'Made-to-order diamond jewellery',
       provider: { '@id': `${SITE}/#organization` },
       description:
-        'Made-to-order diamond jewellery for independent jewellers and trade buyers, in solid 18K or 14K gold, set with lab-grown diamonds. Production is placed with Shewah\'s factory partner in Surat; quotes are given per job on WhatsApp.',
+        'Made-to-order diamond jewellery for independent jewellers and trade buyers, in solid 18K or 14K gold, set with lab-grown diamonds, with natural diamonds available on request. Production is placed with Shewah\'s factory partner in Surat; quotes are given per job on WhatsApp.',
     },
     {
       '@type': 'FAQPage',
