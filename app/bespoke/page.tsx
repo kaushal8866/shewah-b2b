@@ -81,7 +81,7 @@ const PROCESS_STEPS = [
   {
     num: '03',
     title: 'Choose metal and stones',
-    desc: 'Select solid gold and your choice of certified lab-grown diamonds or natural mined diamonds.',
+    desc: 'Select solid gold and your choice of certified lab-grown diamonds.',
     icon: Gem,
     tag: 'Material Curation',
   },
@@ -145,7 +145,7 @@ const FAQS = [
   },
   {
     q: 'Which stones can I choose for a custom ring?',
-    a: 'We craft custom rings with certified lab-grown diamonds, natural mined diamonds, and fine gemstones in solid gold.',
+    a: 'We craft custom rings with certified lab-grown diamonds and fine gemstones in solid gold. Natural diamonds are available on request.',
   },
   {
     q: 'What are your payment terms?',
@@ -197,7 +197,7 @@ export default function BespokeLandingPage() {
 
               {/* One line under headline (Verbatim live copy) */}
               <p className="font-jakarta text-sm sm:text-base lg:text-lg text-[#F7F3EA]/85 font-light mb-8 max-w-2xl leading-relaxed">
-                Work directly with master artisans in our Surat atelier. Handcrafted to order with your choice of certified lab-grown or natural mined diamonds in solid gold.
+                Work directly with master artisans in our Surat atelier. Handcrafted to order with certified lab-grown diamonds in solid gold. Natural diamonds are available on request.
               </p>
 
               {/* Action Buttons (Visible above fold on 390px mobile screens) */}
@@ -549,7 +549,7 @@ export default function BespokeLandingPage() {
                 Atelier Standards
               </h4>
               <ul className="space-y-1.5 font-jakarta text-xs text-[#F7F3EA]/70 font-light">
-                <li>• 100% IGI & GIA Certified Diamonds</li>
+                <li>• IGI certified above 1 carat; GIA on request</li>
                 <li>• Solid 14K / 18K Hallmarked Gold</li>
                 <li>• Direct Surat Atelier Pricing</li>
                 <li>• Fully Insured Doorstep Delivery (DHL / FedEx)</li>
