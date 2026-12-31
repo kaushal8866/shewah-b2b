@@ -54,7 +54,7 @@ export default function BusinessEnquiryPage() {
         </div>
 
         <div className="bg-stone-800 border border-stone-700 rounded-2xl p-6 sm:p-8 shadow-2xl">
-          <LeadForm thankYouPath="/business/thank-you" />
+          <LeadForm thankYouPath="/business/thank-you" phonePlaceholder="e.g. +44 20 7946 0958" />
         </div>
 
         <div className="text-center pt-4">
