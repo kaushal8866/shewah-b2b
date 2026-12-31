@@ -288,7 +288,7 @@ export default function ThankYouPage() {
         <div className="flex flex-wrap justify-center gap-6 text-xs text-white/50 font-light">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-accent" />
-            <span>100% Certified Lab-Grown Diamonds</span>
+            <span>IGI Certified Above 1 Carat</span>
           </div>
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-accent" />
