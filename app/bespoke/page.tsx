@@ -232,7 +232,7 @@ export default function BespokeLandingPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-[#C6A15B] shrink-0" />
-                  <span className="font-jakarta text-xs text-[#F7F3EA]/90 font-light">Lab-grown & natural diamonds</span>
+                  <span className="font-jakarta text-xs text-[#F7F3EA]/90 font-light">Lab-grown diamonds</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-[#C6A15B] shrink-0" />
