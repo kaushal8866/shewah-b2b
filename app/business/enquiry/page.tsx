@@ -44,7 +44,7 @@ export default function BusinessEnquiryPage() {
           <div className="bg-stone-800/60 p-4 rounded-xl border border-stone-700/60">
             <Diamond className="w-5 h-5 text-amber-500 mb-2" />
             <div className="text-xs font-semibold text-stone-200">Certified Stones</div>
-            <div className="text-[11px] text-stone-400 mt-0.5">Natural & Lab-grown diamonds with IGI/GIA grading</div>
+            <div className="text-[11px] text-stone-400 mt-0.5">Lab-grown diamonds with IGI/GIA grading</div>
           </div>
           <div className="bg-stone-800/60 p-4 rounded-xl border border-stone-700/60">
             <Sparkles className="w-5 h-5 text-amber-500 mb-2" />
