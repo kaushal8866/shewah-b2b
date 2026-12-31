@@ -1107,7 +1107,7 @@ export default function ConsultationPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 text-center text-[8.5px] sm:text-[10px] uppercase font-mono tracking-[0.15em] sm:tracking-[0.18em] text-white/60 pt-2 sm:pt-6">
             <div className="p-3 sm:p-4 rounded-xl bg-white/[0.01] border border-white/5 flex flex-col items-center gap-1.5 sm:gap-2">
               <Shield className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent" />
-              <span>IGI & GIA Certified</span>
+              <span>IGI Certified Above 1 Carat</span>
             </div>
             <div className="p-3 sm:p-4 rounded-xl bg-white/[0.01] border border-white/5 flex flex-col items-center gap-1.5 sm:gap-2">
               <Diamond className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent" />
