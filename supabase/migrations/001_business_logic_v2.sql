@@ -17,7 +17,8 @@ values (14, 900), (18, 1200), (22, 1500)
 on conflict (karat) do nothing;
 
 alter table labour_rates enable row level security;
-create policy if not exists "Authenticated users can do everything" on labour_rates
+drop policy if exists "Authenticated users can do everything" on labour_rates;
+create policy "Authenticated users can do everything" on labour_rates
   for all using (auth.role() = 'authenticated');
 
 -- 2. Inventory Transactions (receipt/issue ledger)
@@ -48,7 +49,8 @@ create table if not exists inventory_transactions (
 );
 
 alter table inventory_transactions enable row level security;
-create policy if not exists "Authenticated users can do everything" on inventory_transactions
+drop policy if exists "Authenticated users can do everything" on inventory_transactions;
+create policy "Authenticated users can do everything" on inventory_transactions
   for all using (auth.role() = 'authenticated');
 
 -- 3. Add SKU to inventory if missing
@@ -93,7 +95,8 @@ create table if not exists partner_shortlists (
 );
 
 alter table partner_shortlists enable row level security;
-create policy if not exists "Authenticated users can do everything" on partner_shortlists
+drop policy if exists "Authenticated users can do everything" on partner_shortlists;
+create policy "Authenticated users can do everything" on partner_shortlists
   for all using (auth.role() = 'authenticated');
 
 -- 7. Add additional fields to manufacturing_orders for 24kt tracking
@@ -202,5 +205,6 @@ create table if not exists material_transactions (
 );
 
 alter table material_transactions enable row level security;
-create policy if not exists "Authenticated users can do everything" on material_transactions
+drop policy if exists "Authenticated users can do everything" on material_transactions;
+create policy "Authenticated users can do everything" on material_transactions
   for all using (auth.role() = 'authenticated');
