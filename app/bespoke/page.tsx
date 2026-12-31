@@ -28,37 +28,37 @@ const WHATSAPP_BASE_URL = `https://wa.me/${WHATSAPP_E164}?text=${encodeURICompon
   'Hi, I want a custom jewellery quote'
 )}`
 
-// 5 Real Shewah custom rings from the atelier catalogue with confirmed photos
+// 5 published Shewah ring listings, each shown with its own listing photo
 const FINISHED_RINGS = [
   {
-    code: 'SH-101',
-    name: 'Callie Ring',
-    category: 'Custom Solitaire Ring',
-    photo: 'https://res.cloudinary.com/ddnlacdta/image/upload/v1792063297/51-01_hbgllq.png',
+    code: 'SH-596',
+    name: 'Round Lab Grown Diamond Pave Ring',
+    category: 'Custom Pave Ring',
+    photo: 'https://res.cloudinary.com/ddnlacdta/image/upload/v1793770105/1-1789417585_image_01_kousck.png',
   },
   {
-    code: 'SH-102',
-    name: 'Briana Ring',
-    category: 'Custom Halo Ring',
-    photo: 'https://res.cloudinary.com/ddnlacdta/image/upload/v1792063580/76-01_xmnqm2.png',
+    code: 'SH-591',
+    name: 'Round Lab Grown Diamond Engagement Ring, Hidden Halo',
+    category: 'Custom Hidden Halo Ring',
+    photo: 'https://res.cloudinary.com/ddnlacdta/image/upload/v1793768705/1-1660992558_image_01_gcahrn.png',
   },
   {
-    code: 'SH-103',
-    name: 'Adhrika Ring',
-    category: 'Custom Diamond Ring',
-    photo: 'https://res.cloudinary.com/ddnlacdta/image/upload/v1792063913/97-01_ax2kno.png',
+    code: 'SH-610',
+    name: 'Oval Lab Grown Diamond Ring, Marquise Side Stones',
+    category: 'Custom Oval Three Stone Ring',
+    photo: 'https://res.cloudinary.com/ddnlacdta/image/upload/v1793789364/19-1807726463_image_01_rcvjiw.png',
   },
   {
-    code: 'SH-104',
-    name: 'Emine Ring',
-    category: 'Custom Pavé Ring',
-    photo: 'https://res.cloudinary.com/ddnlacdta/image/upload/v1792064158/118-01_wpbzjs.png',
+    code: 'SH-613',
+    name: 'Emerald and Trillion Lab Grown Diamond East West Ring',
+    category: 'Custom Emerald Three Stone Ring',
+    photo: 'https://res.cloudinary.com/ddnlacdta/image/upload/v1793789800/46-1834466786_image_01_eblw5u.png',
   },
   {
-    code: 'SH-105',
-    name: 'Rianna Ring',
-    category: 'Custom Diamond Band',
-    photo: 'https://res.cloudinary.com/ddnlacdta/image/upload/v1792064406/139-01_dzoz4t.png',
+    code: 'SH-615',
+    name: 'Marquise Lab Grown Diamond Engagement Ring',
+    category: 'Custom Marquise Ring',
+    photo: 'https://res.cloudinary.com/ddnlacdta/image/upload/v1793789948/64-1844916816_image_01_rqlt2b.png',
   },
 ]
 
