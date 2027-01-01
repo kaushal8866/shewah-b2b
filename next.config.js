@@ -29,6 +29,37 @@ const nextConfig = {
   experimental: {
     serverComponentsExternalPackages: ['pdfkit'],
   },
+  // Journal paging and category filters are query-string URLs (/blog?page=2,
+  // /blog?category=education). Reading searchParams in app/blog/page.tsx forced
+  // the whole route to render dynamically (no-store, x-vercel-cache MISS, ~1.3s
+  // per request). These beforeFiles rewrites hand those requests to a cached
+  // route segment (app/blog/v/[...parts]) without changing any public URL.
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: '/blog',
+          has: [
+            { type: 'query', key: 'page', value: '(?<page>\\d+)' },
+            { type: 'query', key: 'category', value: '(?<category>[a-z0-9-]+)' },
+          ],
+          destination: '/blog/v/c/:category/:page',
+        },
+        {
+          source: '/blog',
+          has: [{ type: 'query', key: 'category', value: '(?<category>[a-z0-9-]+)' }],
+          destination: '/blog/v/c/:category',
+        },
+        {
+          source: '/blog',
+          has: [{ type: 'query', key: 'page', value: '(?<page>\\d+)' }],
+          destination: '/blog/v/:page',
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    }
+  },
   async redirects() {
     return [
       {
@@ -80,4 +111,3 @@ const nextConfig = {
 }
 
 module.exports = nextConfig
-
