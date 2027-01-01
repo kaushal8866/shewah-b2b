@@ -9,6 +9,13 @@ import BlogIndexView from '../../BlogIndexView'
 // cacheable (ISR, on-demand for pages that have not been built yet).
 export const revalidate = 60
 
+// Nothing is prerendered at build; pages beyond the first are generated on the
+// first request and then cached (ISR with fallback: blocking). Declaring this is
+// what makes the route statically cacheable instead of rendering on every hit.
+export async function generateStaticParams() {
+  return []
+}
+
 export const metadata: Metadata = {
   title: 'The Journal | High Jewellery Essays & Gemological Perspectives',
   description:
