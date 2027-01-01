@@ -1,6 +1,7 @@
 import React from 'react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { unstable_noStore as noStore } from 'next/cache'
 import { supabasePublic } from '@/lib/supabasePublic'
 import { getBlogSettingsCached } from '@/lib/blog/storage'
 import StoreHeader from '@/components/d2c/StoreHeader'
@@ -69,6 +70,12 @@ export default async function BlogIndexView({ page, category }: BlogIndexViewPro
   const allValidArticles = (rawArticles || []).filter(
     (art) => !isInternalTestBlogArtifact(art)
   )
+  if (allValidArticles.length === 0) {
+    // Never cache an empty journal page. A cached empty result is what pinned
+    // this site for a month in November, so an empty render stays dynamic and
+    // is retried on the next request instead of being written to the cache.
+    noStore()
+  }
   const totalArticles = allValidArticles.length
   const totalPages = Math.ceil(totalArticles / pageSize)
   const articles = allValidArticles.slice(offset, offset + pageSize)
