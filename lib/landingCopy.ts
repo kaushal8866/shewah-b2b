@@ -108,7 +108,7 @@ export const FAQ = [
   },
   {
     q: 'Where do you ship?',
-    a: 'Worldwide. Every order ships free and fully insured by express courier, with a tracking link on WhatsApp and a signature on delivery. Send the destination with your enquiry and we confirm the courier and transit time for it.',
+    a: 'Worldwide. Every order ships free and fully insured by express courier, with a tracking link on WhatsApp and a signature on delivery. Send the destination with your enquiry and we confirm the courier and transit time for it. Duties and taxes as applicable.',
   },
   {
     q: 'What if my customer wants to return or modify a piece?',
