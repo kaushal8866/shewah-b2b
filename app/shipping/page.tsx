@@ -62,7 +62,7 @@ export default function ShippingPolicyPage() {
               3. Customs Clearance, Duties & Taxes
             </h2>
             <p>
-              For international clients in the UK, European Union, and Australia, regional taxes (VAT/GST) and applicable import clearance charges are calculated directly at checkout. For United States clients, applicable state sales taxes are calculated at checkout. Every parcel is dispatched with complete formal customs documentation to ensure seamless clearance with no unexpected release fees upon arrival.
+              Every parcel is dispatched with complete formal customs documentation to support customs clearance on arrival. Duties and taxes as applicable.
             </p>
           </div>
 
