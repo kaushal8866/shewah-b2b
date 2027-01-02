@@ -54,7 +54,7 @@ export default function TermsOfServicePage() {
               3. Pricing, Taxes & Currency Display
             </h2>
             <p>
-              All prices displayed on shewah.co reflect active precious metal market rates. We support multi-currency billing in USD, GBP, EUR, AUD, and INR. Applicable regional duties and taxes are calculated during checkout according to your destination country. Full payment is required prior to atelier production initiation.
+              All prices displayed on shewah.co reflect active precious metal market rates. We support multi-currency billing in USD, GBP, EUR, AUD, and INR. Duties and taxes as applicable. Full payment is required prior to atelier production initiation.
             </p>
           </div>
 
