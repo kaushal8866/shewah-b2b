@@ -384,7 +384,7 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
                   Price on request
                 </div>
                 <div className="text-xs text-[#69727D] mt-1 font-light">
-                  Contact atelier for quotation • Complimentary worldwide insured delivery
+                  Contact atelier for quotation • Complimentary worldwide insured delivery • Duties and taxes as applicable
                 </div>
               </div>
 
