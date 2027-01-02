@@ -21,6 +21,8 @@ export default function ShippingPolicyPage() {
           </h1>
           <p className="text-xs sm:text-sm text-[#69727D] max-w-lg mx-auto font-light leading-relaxed">
             Direct door-to-door insured air courier with signature strictly required upon handover.
+            <br />
+            Duties and taxes as applicable.
           </p>
         </div>
 
