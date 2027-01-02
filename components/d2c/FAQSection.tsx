@@ -28,7 +28,7 @@ const FAQS: FAQItem[] = [
   {
     question: 'How is high jewellery shipped securely across international borders?',
     answer:
-      'Every shipment is 100% insured by SHEWAH from the moment it leaves our atelier until you inspect and physically sign for it. Deliveries are packaged in tamper-evident, unmarked discreet outer cartons containing our signature presentation boxes and documentation inside.',
+      'Every shipment is 100% insured by SHEWAH from the moment it leaves our atelier until you inspect and physically sign for it. Deliveries are packaged in tamper-evident, unmarked discreet outer cartons containing our signature presentation boxes and documentation inside. Duties and taxes as applicable.',
   },
   {
     question: 'Can I commission a bespoke design or modify an existing piece?',
